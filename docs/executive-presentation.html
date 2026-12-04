@@ -116,8 +116,41 @@ td b { color: var(--ink); }
     <div class="card level" style="--c:var(--orange)"><div class="num">Level 3</div><h3>Advanced</h3><div class="fact"><b>150 h</b> + real project</div><div class="fact">~25 weeks</div><div class="fact">CI/CD, scale, strategy and metrics</div><div class="role">QA Sr</div></div>
     <div class="card level" style="--c:var(--red)"><div class="num">Level 4</div><h3>Expert</h3><div class="fact"><b>Mentoring</b></div><div class="fact">6 months</div><div class="fact">Leadership workshops and impact project</div><div class="role">Lead / Principal</div></div>
   </div>
-  <p class="note">Durations at 6 h per week. Total for the full path: 520 guided hours plus 6 months of mentoring. Each level ends with a project and measurable exit criteria.</p>
+  <p class="note">Durations at 6 h per week. Total for the full path: about 587 learner hours (520 guided plus Level 4). Each level ends with a project and measurable exit criteria.</p>
   <div class="footer"><span>Test Automation Academy</span><span>4</span></div>
+</section>
+
+<!-- 4b. Exit criteria -->
+<section class="slide">
+  <div class="label">Exit criteria</div>
+  <h2>How we know each level is done</h2>
+  <table style="font-size:17px">
+    <tr><th style="width:200px">Level</th><th>Final project (reviewed via PR)</th><th style="width:260px">Exam check</th></tr>
+    <tr><td><b>0 · Foundations</b></td><td>Test data validator with 5+ tests, delivered in a PR</td><td>Git and API A questions</td></tr>
+    <tr><td><b>1 · Beginner</b></td><td>Smoke suite: 10 UI + 5 API tests, no fixed waits, 5 green runs in a row</td><td>Automation and API A questions</td></tr>
+    <tr><td><b>2 · Intermediate</b></td><td>Own framework (Page Objects, fixtures, 20+ tests) plus API layer and data-driven tests</td><td>B questions, four areas</td></tr>
+    <tr><td><b>3 · Advanced</b></td><td>Project on a real system, running in the team's CI, with before and after metrics</td><td>C questions, four areas</td></tr>
+    <tr><td><b>4 · Expert</b></td><td>Impact project that moves a TCoE metric, plus mentoring another learner</td><td>D questions, four areas</td></tr>
+  </table>
+  <p class="note">A level is passed when the project is approved and the exam questions are answered at "Competent" (2 of 3 per area). Details per level in docs/03-metrics.md.</p>
+  <div class="footer"><span>Test Automation Academy</span><span>5</span></div>
+</section>
+
+<!-- 4c. Learning hours -->
+<section class="slide">
+  <div class="label">Learning hours</div>
+  <h2>Hours invested per cohort of 10 people</h2>
+  <table style="font-size:17px">
+    <tr><th>Level</th><th>Time at 6 h/week</th><th>Time at 30 h/week</th><th>Learner hours</th><th>Presenter hours</th><th>Learning hours</th></tr>
+    <tr><td><b>0 · Foundations</b></td><td>~14 weeks</td><td>~3 weeks</td><td>800 h</td><td>~60 h</td><td><b>~860 h</b></td></tr>
+    <tr><td><b>1 · Beginner</b></td><td>~15 weeks</td><td>~3 weeks</td><td>900 h</td><td>~65 h</td><td><b>~965 h</b></td></tr>
+    <tr><td><b>2 · Intermediate</b></td><td>~34 weeks</td><td>~7 weeks</td><td>2,000 h</td><td>~101 h</td><td><b>~2,101 h</b></td></tr>
+    <tr><td><b>3 · Advanced</b></td><td>~25 weeks + project</td><td>~5 weeks + project</td><td>1,500 h</td><td>~82 h</td><td><b>~1,582 h</b></td></tr>
+    <tr><td><b>4 · Expert</b></td><td>6 months</td><td>6 months</td><td>~670 h</td><td>~136 h</td><td><b>~806 h</b></td></tr>
+    <tr><td><b>Full path</b></td><td>~88 weeks + 6 months</td><td>~18 weeks + 6 months</td><td><b>~5,870 h</b></td><td><b>~443 h</b></td><td><b>~6,300 h</b></td></tr>
+  </table>
+  <p class="note">Learner and presenter hours both count toward the company's learning-hours goal. Presenter hours = live sessions + preparation + PR and project reviews (+ mentoring in Level 4). Estimates, adjusted with the first cohort.</p>
+  <div class="footer"><span>Test Automation Academy</span><span>6</span></div>
 </section>
 
 <!-- 5. Weekly format -->
@@ -135,7 +168,7 @@ td b { color: var(--ink); }
     <div class="card"><h3>Review</h3><p>Each lab is delivered as a pull request and reviewed by the instructor or a peer. The real workflow is practiced from day one.</p></div>
   </div>
   <p class="note">From Level 2 on, the labs are applied to daily work: what is learned is used on the team's product.</p>
-  <div class="footer"><span>Test Automation Academy</span><span>5</span></div>
+  <div class="footer"><span>Test Automation Academy</span><span>7</span></div>
 </section>
 
 <!-- 6. Entry -->
@@ -150,7 +183,7 @@ td b { color: var(--ink); }
     <div class="step"><div class="n">5</div><h3>Next level</h3><p>Level 3 and 4 graduates become instructors, mentors and Quality Champions.</p></div>
   </div>
   <p class="note" style="margin-top:28px">The same exam can be given every year to measure how the area's capabilities evolve.</p>
-  <div class="footer"><span>Test Automation Academy</span><span>6</span></div>
+  <div class="footer"><span>Test Automation Academy</span><span>8</span></div>
 </section>
 
 <!-- 7. Timeline -->
@@ -168,7 +201,7 @@ td b { color: var(--ink); }
     <div class="row">Level 4 · Expert</div><div class="bar" style="grid-column:3 / span 6;background:var(--red)">Mentoring · 6 months</div>
   </div>
   <p class="note">Proposal: the number of cohorts per level depends on the placement exam results. Months are counted from the approval of the plan.</p>
-  <div class="footer"><span>Test Automation Academy</span><span>7</span></div>
+  <div class="footer"><span>Test Automation Academy</span><span>9</span></div>
 </section>
 
 <!-- 8. Milestones -->
@@ -184,7 +217,7 @@ td b { color: var(--ink); }
     <tr><td><b>M10</b></td><td>Level 2 graduates: UI and API frameworks on their teams' products</td><td>Suites in the CI of each participating team</td></tr>
     <tr><td><b>M12</b></td><td>Year 1 close against the TCoE goals</td><td>Report to the Steering Committee</td></tr>
   </table>
-  <div class="footer"><span>Test Automation Academy</span><span>8</span></div>
+  <div class="footer"><span>Test Automation Academy</span><span>10</span></div>
 </section>
 
 <!-- 9. Goals -->
@@ -212,7 +245,7 @@ td b { color: var(--ink); }
     </div>
   </div>
   <p class="note">The academy's own indicators are an initial proposal; they are adjusted with the data from the first cohort. The TCoE automation and efficiency goals (coverage, regression time, escaped defects) are reported per team as graduates apply what they learned.</p>
-  <div class="footer"><span>Test Automation Academy</span><span>9</span></div>
+  <div class="footer"><span>Test Automation Academy</span><span>11</span></div>
 </section>
 
 <!-- 10. Benefits -->
@@ -227,7 +260,7 @@ td b { color: var(--ink); }
     <div class="card"><h3>One way of working</h3><p>Same levels, patterns and standards across teams, whatever the tool: people and assets move from one project to another.</p></div>
     <div class="card"><h3>TCoE roles covered</h3><p>Levels 3 and 4 develop the Automation Consultants and Quality Champions the charter has pending.</p></div>
   </div>
-  <div class="footer"><span>Test Automation Academy</span><span>10</span></div>
+  <div class="footer"><span>Test Automation Academy</span><span>12</span></div>
 </section>
 
 <!-- 11. What is ready -->
@@ -250,7 +283,7 @@ td b { color: var(--ink); }
       <div class="card"><div class="figure" style="color:var(--orange)">6</div><p>leadership workshops</p></div>
     </div>
   </div>
-  <div class="footer"><span>Test Automation Academy</span><span>11</span></div>
+  <div class="footer"><span>Test Automation Academy</span><span>13</span></div>
 </section>
 
 <!-- 12. What is needed -->
@@ -277,7 +310,7 @@ td b { color: var(--ink); }
     </div>
   </div>
   <p class="note">The time commitments are estimates for cohorts of 8 to 12 people; they are adjusted with the first cohort.</p>
-  <div class="footer"><span>Test Automation Academy</span><span>12</span></div>
+  <div class="footer"><span>Test Automation Academy</span><span>14</span></div>
 </section>
 
 <!-- 13. Governance -->
@@ -289,7 +322,7 @@ td b { color: var(--ink); }
     <div class="card"><h3>Quarterly</h3><p><b>QE Steering Committee:</b> graduates per level, capability goals and impact on the teams' metrics.</p></div>
     <div class="card"><h3>Yearly</h3><p><b>Strategic Review:</b> a new placement exam to measure progress and adjust the year 2 plan.</p></div>
   </div>
-  <div class="footer"><span>Test Automation Academy</span><span>13</span></div>
+  <div class="footer"><span>Test Automation Academy</span><span>15</span></div>
 </section>
 
 <!-- 14. Next steps -->
