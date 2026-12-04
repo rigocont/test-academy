@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>QA Store | Cart</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<main>
+  <h1>Cart</h1>
+  <p id="empty" hidden>Your cart is empty</p>
+  <table aria-label="Products in the cart">
+    <thead><tr><th>Product</th><th>Quantity</th><th>Subtotal</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p>Total: <strong data-testid="total">$0 MXN</strong></p>
+  <a href="/checkout.html" id="checkout-link">Checkout</a>
+</main>
+<script src="/app.js"></script>
+<script>
+  Store.requireSession();
+  header();
+  function render() {
+    const items = Store.cart();
+    const body = document.querySelector('tbody');
+    body.innerHTML = '';
+    for (const i of items) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${i.name}</td><td>${i.quantity}</td><td>${Store.price(i.price * i.quantity)}</td>
+        <td><button type="button" class="secondary">Remove</button></td>`;
+      tr.querySelector('button').addEventListener('click', () => { Store.remove(i.id); render(); });
+      body.append(tr);
+    }
+    document.querySelector('[data-testid="total"]').textContent = Store.price(Store.total());
+    document.getElementById('empty').hidden = items.length > 0;
+    document.getElementById('checkout-link').hidden = items.length === 0;
+  }
+  render();
+</script>
+</body>
+</html>

@@ -2,19 +2,20 @@
   "name": "test-academy",
   "version": "1.0.0",
   "private": true,
-  "description": "Academia de automatización de pruebas con TypeScript y Playwright",
+  "description": "Tool-agnostic test automation academy with Playwright + TypeScript and Selenium + Java tracks",
   "type": "module",
   "scripts": {
     "app": "node app/server.mjs",
     "test": "playwright test",
-    "test:nivel0": "playwright test --project=nivel-0",
-    "test:nivel1": "playwright test --project=nivel-1",
-    "test:nivel2": "playwright test --project=nivel-2",
-    "test:nivel3": "playwright test --project=nivel-3",
-    "reporte": "playwright show-report",
+    "test:level0": "playwright test --project=level-0",
+    "test:level1": "playwright test --project=level-1",
+    "test:level2": "playwright test --project=level-2",
+    "test:level3": "playwright test --project=level-3",
+    "report": "playwright show-report",
     "typecheck": "tsc --noEmit",
-    "verificar-soluciones": "node scripts/verificar-soluciones.mjs",
-    "pdfs": "node scripts/generar-pdfs.mjs"
+    "verify-solutions": "node scripts/verify-solutions.mjs",
+    "verify-java": "node scripts/verify-java-solutions.mjs",
+    "pdfs": "node scripts/generate-pdfs.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",

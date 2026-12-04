@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>QA Store | Reports</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<main>
+  <h1>Reports</h1>
+  <p>This page is slow on purpose, to practice waits.</p>
+  <button type="button" id="generate">Generate sales report</button>
+  <p id="status" role="status"></p>
+  <button type="button" id="clear" class="secondary">Clear history</button>
+  <p id="clear-result"></p>
+</main>
+<script src="/app.js"></script>
+<script>
+  Store.requireSession();
+  header();
+  document.getElementById('generate').addEventListener('click', (e) => {
+    const status = document.getElementById('status');
+    e.target.disabled = true;
+    status.textContent = 'Generating...';
+    // Between 1 and 3 seconds: a fixed wait with waitForTimeout fails sometimes.
+    setTimeout(() => { status.textContent = 'Report ready'; e.target.disabled = false; }, 1000 + Math.random() * 2000);
+  });
+  document.getElementById('clear').addEventListener('click', () => {
+    const ok = confirm('Are you sure you want to clear the history?');
+    document.getElementById('clear-result').textContent = ok ? 'History cleared' : 'Operation cancelled';
+  });
+</script>
+</body>
+</html>

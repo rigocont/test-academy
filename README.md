@@ -1,76 +1,93 @@
-# Academia de Automatización de Pruebas
+![Testing Practice · Test Automation Academy](assets/brand/banner.jpg)
 
-Ruta de aprendizaje para ingenieros QA que quieren crecer en automatización, desde cero
-(sin programar) hasta nivel experto.
+# Test Automation Academy
 
-- **Stack:** TypeScript + Playwright, para pruebas de UI y de API.
-- **Formato:** mixto. Sesiones en vivo cortas y labs autoguiados.
-- **Niveles:** 0 a 4, alineados con el *QA Experience Assessment Framework*.
+A learning path for QA engineers who want to grow in automation, from zero
+(no programming) to expert level.
 
-| Nivel | Nombre | Rol al terminar |
+- **Tool agnostic:** one curriculum, two exercise tracks for UI and API testing:
+  **Playwright + TypeScript** and **Selenium + Java**. See [Tool tracks](docs/02-tracks.md).
+- **Format:** mixed. Short live sessions and self-paced labs, at ~6 h/week for people on an account
+  or ~30 h/week for people on the bench ([Mixed schedule](docs/04-schedule.md)).
+- **Levels:** 0 to 4, aligned with the *QA Experience Assessment Framework*.
+
+| Level | Name | Role at the end |
 |---|---|---|
-| 0 | Bases | Listo para automatizar |
+| 0 | Foundations | Ready to automate |
 | 1 | Beginner | QA Jr |
 | 2 | Intermediate | QA Mid |
 | 3 | Advanced | QA Sr |
 | 4 | Expert | Lead / Principal |
 
-## Cómo empezar
+## Getting started
 
-Necesitas Node.js 20 o mayor y Git.
+You need Git and Node.js 20 or later (it runs the practice store). Then follow your track.
 
 ```bash
 git clone https://github.com/rigocont/test-academy.git
 cd test-academy
+npm run app             # opens the practice store at http://localhost:3000
+
+# Playwright + TypeScript track
 npm install
 npx playwright install chromium
-npm run test:nivel0     # ejercicios del Nivel 0 (al inicio casi todos fallan: es normal)
-npm run app             # abre la tienda de práctica en http://localhost:3000
+npm run test:level0     # Level 0 exercises (at first almost all of them fail: that is normal)
+
+# Selenium + Java track (needs JDK 21, Maven and Chrome)
+cd selenium-java
+mvn test -Plevel0
 ```
 
-## Estructura del repo
+## Repo structure
 
-| Carpeta | Qué hay |
+| Folder | What is in it |
 |---|---|
-| `docs/` | Matriz de competencias, examen de ubicación y temario por nivel |
-| `niveles/nivel-0/` | Guías de clase y ejercicios de TypeScript con pruebas que validan |
-| `niveles/nivel-1/` | Guías de clase y labs de Playwright (UI y API) |
-| `niveles/nivel-2/` | Framework propio (Page Objects, fixtures, clientes de API) y sus labs |
-| `niveles/nivel-3/` | Arquitectura, ambientes, CI/CD, mocking, esquemas, seguridad, estrategia y métricas |
-| `niveles/nivel-4/` | Talleres de liderazgo, mentoría y plantillas de entregables |
-| `material-ponente/` | PDF de exposición por clase (diapositivas y notas para el ponente) y presentación ejecutiva |
-| `app/` | Tienda de práctica: login, productos, carrito, checkout, pedidos, herramientas y API REST con token, sin dependencias |
-| `scripts/` | `verificar-soluciones.mjs`: comprueba que todas las soluciones pasan |
+| `docs/` | Competency matrix, placement exam, tool tracks and curriculum per level |
+| `levels/` | The shared, tool-agnostic theory: class guides (with a section per track) and presenter notes for Levels 0–3, and the Level 4 workshops |
+| `playwright-ts/` | Playwright + TypeScript track: Level 0 exercises, Level 1–3 labs and the Level 2 framework |
+| `selenium-java/` | Selenium + Java track (Maven): Level 0 exercises and Level 1 labs; Levels 2–3 in progress |
+| `presenter-material/` | Presentation PDF per class (slides and presenter notes) and the executive presentation |
+| `app/` | Practice store: login, products, cart, checkout, orders, tools and a REST API with a token, no dependencies |
+| `assets/brand/` | Visual identity of the academy (AQUA): colors, Ubuntu font, cover image and banner |
+| `scripts/` | `verify-solutions.mjs` and `verify-java-solutions.mjs`: check that every solution passes; `generate-pdfs.mjs`: builds the PDFs |
 
-| Comando | Qué hace |
+| Command | What it does |
 |---|---|
-| `npm run test:nivel0` a `test:nivel3` | Corre los ejercicios o labs de un nivel |
-| `npx playwright test m1.3 --ui` | Corre un módulo en modo UI |
-| `npm run app` | Levanta la tienda de práctica |
-| `npm run reporte` | Abre el último reporte HTML |
-| `npm run pdfs` | Regenera los PDF de exposición y la presentación ejecutiva |
-| `npm run verificar-soluciones` | Para instructores: corre las pruebas con las soluciones de referencia |
+| `npm run test:level0` to `test:level3` | Runs the Playwright exercises or labs of a level |
+| `mvn test -Plevel0` / `-Plevel1` (in `selenium-java/`) | Runs the Java exercises or labs of a level |
+| `npx playwright test m1.3 --ui` | Runs one module in UI mode |
+| `npm run app` | Starts the practice store |
+| `npm run report` | Opens the last HTML report |
+| `npm run pdfs` | Regenerates the presentation PDFs and the executive presentation |
+| `npm run verify-solutions` | For instructors: runs the Playwright tests with the reference solutions |
+| `npm run verify-java` | For instructors: runs the Java tests with the reference solutions |
 
-> Las soluciones (`solucion.ts`, `solucion.spec.ts` y `*.solucion.ts`) están en el mismo repo para que los
-> instructores las mantengan junto al material. Para un grupo real conviene publicar a los
-> alumnos una copia sin esas carpetas o mover las soluciones a un repo privado.
+> The solutions (`solution.ts`, `solution.spec.ts`, `*.solution.ts` and `selenium-java/solutions/`) are in the same repo so that
+> instructors maintain them next to the material. For a real group it is better to publish a copy
+> for the learners without those files, or move the solutions to a private repo.
 
-## Documentos
+## Documents
 
-- [Matriz de competencias por nivel](docs/00-matriz-competencias.md)
-- [Examen de ubicación](docs/01-examen-ubicacion.md)
-- [Temario por nivel](docs/temario/README.md)
-- [Material del Nivel 0](niveles/nivel-0/README.md)
-- [Material del Nivel 1](niveles/nivel-1/README.md)
-- [Material del Nivel 2](niveles/nivel-2/README.md)
-- [Material del Nivel 3](niveles/nivel-3/README.md)
-- [Programa del Nivel 4](niveles/nivel-4/README.md)
-- [Material de exposición en PDF](material-ponente/README.md)
-- [Presentación ejecutiva (PDF)](material-ponente/academia-presentacion-ejecutiva.pdf)
+- [Competency matrix per level](docs/00-competency-matrix.md)
+- [Placement exam](docs/01-placement-exam.md)
+- [Tool tracks](docs/02-tracks.md)
+- [Metrics: time, exit criteria and learning hours](docs/03-metrics.md)
+- [Mixed schedule: bench and assigned tracks](docs/04-schedule.md)
+- [Organization: org chart, roles and peer mentoring](docs/05-organization.md)
+- [Curriculum per level](docs/curriculum/README.md)
+- [Level 0 material](levels/level-0/README.md)
+- [Level 1 material](levels/level-1/README.md)
+- [Level 2 material](levels/level-2/README.md)
+- [Level 3 material](levels/level-3/README.md)
+- [Level 4 program](levels/level-4/README.md)
+- [Presentation material in PDF](presenter-material/README.md)
+- [Executive presentation (PDF)](presenter-material/academy-executive-presentation.pdf)
 
-## Estado
+## Status
 
-1. ✅ Matriz de competencias y examen de ubicación
-2. ✅ Temario detallado por nivel
-3. ✅ Material piloto de Nivel 0 y Nivel 1
-4. ✅ Material de Niveles 2 a 4
+1. ✅ Competency matrix and placement exam
+2. ✅ Detailed curriculum per level
+3. ✅ Pilot material for Level 0 and Level 1
+4. ✅ Material for Levels 2 to 4
+5. ✅ Tool agnostic: shared curriculum, Playwright + TypeScript track (Levels 0–3) and Selenium + Java track (Levels 0–1)
+6. ⏳ Selenium + Java labs for Levels 2 and 3
