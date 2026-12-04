@@ -63,6 +63,11 @@ td b { color: var(--ink); }
 .ask { background: #eff6ff; border: 2px solid var(--blue); border-radius: 16px; padding: 22px 26px; }
 .ask h3 { margin: 0 0 10px; color: var(--blue); font-size: 22px; }
 .ask ol { margin: 0; padding-left: 1.3em; font-size: 19px; line-height: 1.5; }
+.org { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 18px; }
+.org .box { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--bg); }
+.org .box h3 { margin: 0 0 4px; font-size: 20px; }
+.org .box .who { font-weight: 700; color: var(--accent, #1d4ed8); font-size: 17px; }
+.org .box p { margin: 6px 0 0; font-size: 15px; color: var(--muted); line-height: 1.4; }
 </style>
 </head>
 <body>
@@ -336,6 +341,21 @@ td b { color: var(--ink); }
   <div class="footer"><span>Test Automation Academy</span><span>15</span></div>
 </section>
 
+<!-- 13b. Organization -->
+<section class="slide">
+  <div class="label">Organization</div>
+  <h2>Who runs the academy</h2>
+  <div class="org">
+    <div class="box" style="grid-column:1 / span 2;border-top:5px solid var(--blue)"><h3>Academy lead</h3><div class="who">Sergio Valdez · ~2 h/week</div><p>Represents the academy before management, approves calendar and instructors, owns the learning-hours goal.</p></div>
+    <div class="box" style="grid-column:3 / span 2;border-top:5px solid var(--blue)"><h3>Second in charge</h3><div class="who">Rigo · ~3 h/week</div><p>Runs operations: placement exam, bench and assigned cohorts, instructors, monthly report and the material.</p></div>
+    <div class="box" style="border-top:5px solid var(--purple)"><h3>Track owners</h3><div class="who">Playwright · Selenium</div><p>Keep each track's labs working and answer technical questions.</p></div>
+    <div class="box" style="border-top:5px solid var(--purple)"><h3>Cohort instructors</h3><div class="who">One per cohort</div><p>Live sessions, project reviews and exit criteria.</p></div>
+    <div class="box" style="grid-column:3 / span 2;border-top:5px solid var(--green)"><h3>Peer mentors: Levels 3–4 → Levels 1–2</h3><div class="who">2 to 4 mentees each · ~1–2 h/week</div><p>Lab PR reviews and a session every 2 weeks. It frees instructor time and trains the leaders of tomorrow; it counts as learning hours.</p></div>
+  </div>
+  <p class="note">Neither leader follows the academy full time: instructors and mentors run the week, the leaders decide and unblock. Weekly 30-min instructor sync (async when possible) and a monthly 30-min review between Sergio and Rigo. Details in docs/05-organization.md.</p>
+  <div class="footer"><span>Test Automation Academy</span><span>16</span></div>
+</section>
+
 <!-- 13. Governance -->
 <section class="slide">
   <div class="label">Governance and follow-up</div>
@@ -345,7 +365,7 @@ td b { color: var(--ink); }
     <div class="card"><h3>Quarterly</h3><p><b>QE Steering Committee:</b> graduates per level, capability goals and impact on the teams' metrics.</p></div>
     <div class="card"><h3>Yearly</h3><p><b>Strategic Review:</b> a new placement exam to measure progress and adjust the year 2 plan.</p></div>
   </div>
-  <div class="footer"><span>Test Automation Academy</span><span>16</span></div>
+  <div class="footer"><span>Test Automation Academy</span><span>17</span></div>
 </section>
 
 <!-- 14. Next steps -->

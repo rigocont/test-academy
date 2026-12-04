@@ -70,6 +70,7 @@ mvn test -Plevel0
 - [Tool tracks](docs/02-tracks.md)
 - [Metrics: time, exit criteria and learning hours](docs/03-metrics.md)
 - [Mixed schedule: bench and assigned tracks](docs/04-schedule.md)
+- [Organization: org chart, roles and peer mentoring](docs/05-organization.md)
 - [Curriculum per level](docs/curriculum/README.md)
 - [Level 0 material](levels/level-0/README.md)
 - [Level 1 material](levels/level-1/README.md)

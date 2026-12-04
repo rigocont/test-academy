@@ -22,7 +22,7 @@ have labs with solutions. You learn by doing real work with support.
 ## Mentoring
 
 - A 1:1 session every two weeks with a mentor (TCoE Lead or Automation Architect).
-- The person mentors at least one Level 2 or 3 learner during the program.
+- The person mentors 2 to 4 Level 1 or 2 learners during the program (peer mentoring, see [Organization](../05-organization.md)).
 - They teach at least one live session of the academy.
 
 ## Impact project
