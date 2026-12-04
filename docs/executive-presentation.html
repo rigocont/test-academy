@@ -156,18 +156,24 @@ td b { color: var(--ink); }
 <!-- 5. Weekly format -->
 <section class="slide">
   <div class="label">How it works</div>
-  <h2>6 hours per week, without taking anyone out of their team</h2>
+  <h2 style="font-size:34px">Two paces: 6 h/week on an account, 30 h/week on the bench</h2>
+  <div style="font-weight:600;font-size:17px;margin-bottom:6px">Assigned to an account · 6 h/week · one module every 1–2 weeks</div>
   <div class="week">
     <div style="flex:1.5;background:var(--blue)">1.5 h live session</div>
     <div style="flex:4;background:var(--purple)">4 h self-paced lab</div>
     <div style="flex:.5;background:var(--green);font-size:14px">0.5 h</div>
   </div>
-  <div class="cols c3">
-    <div class="card"><h3>Live session</h3><p>Concept, demo and questions. It is recorded. Each class has a presentation PDF with a script, common mistakes and answers for the presenter.</p></div>
-    <div class="card"><h3>Self-paced lab</h3><p>Exercises from the repo with tests that check the solution: the learner knows right away whether they solved it.</p></div>
-    <div class="card"><h3>Review</h3><p>Each lab is delivered as a pull request and reviewed by the instructor or a peer. The real workflow is practiced from day one.</p></div>
+  <div style="font-weight:600;font-size:17px;margin:4px 0 6px">On the bench · 30 h/week · about 3 modules a week</div>
+  <div class="week">
+    <div style="flex:4.5;background:var(--blue)">4.5 h live (3 sessions)</div>
+    <div style="flex:22.5;background:var(--purple)">22.5 h self-paced labs</div>
+    <div style="flex:3;background:var(--green);font-size:14px">3 h reviews</div>
   </div>
-  <p class="note">From Level 2 on, the labs are applied to daily work: what is learned is used on the team's product.</p>
+  <div class="cols c3">
+    <div class="card"><h3>Same content</h3><p>Same labs, projects and exit criteria in both paces. Live sessions are recorded and each class has a presenter PDF.</p></div>
+    <div class="card"><h3>Self-checking labs</h3><p>Exercises with tests that check the solution, delivered as pull requests and reviewed by the instructor or a mentor.</p></div>
+    <div class="card"><h3>Move without losing progress</h3><p>Progress is tracked per module: whoever leaves or joins the bench continues in the other pace where they left off.</p></div>
+  </div>
   <div class="footer"><span>Test Automation Academy</span><span>7</span></div>
 </section>
 
@@ -188,7 +194,7 @@ td b { color: var(--ink); }
 
 <!-- 7. Timeline -->
 <section class="slide">
-  <div class="label">Proposed timeline · Year 1</div>
+  <div class="label">Proposed timeline · Year 1 · Assigned track (6 h/week)</div>
   <h2>Parallel cohorts by entry level</h2>
   <div class="gantt">
     <div></div>
@@ -204,6 +210,23 @@ td b { color: var(--ink); }
   <div class="footer"><span>Test Automation Academy</span><span>9</span></div>
 </section>
 
+<!-- 7b. Bench timeline -->
+<section class="slide">
+  <div class="label">Timeline · Bench track (30 h/week)</div>
+  <h2>From zero to Level 3 coursework in about 18 weeks</h2>
+  <div class="gantt">
+    <div></div>
+    <div class="month">W1–2</div><div class="month">W3–4</div><div class="month">W5–6</div><div class="month">W7–8</div><div class="month">W9–10</div><div class="month">W11–12</div><div class="month">W13–14</div><div class="month">W15–16</div><div class="month">W17–18</div><div class="month">W19–20</div><div class="month">W21–22</div><div class="month">W23–24</div>
+    <div class="row">Level 0 · Foundations</div><div class="bar" style="grid-column:2 / span 2;background:var(--green)">~3 weeks</div>
+    <div class="row">Level 1 · Beginner</div><div class="bar" style="grid-column:3 / span 2;background:var(--blue)">~3 weeks</div>
+    <div class="row">Level 2 · Intermediate</div><div class="bar" style="grid-column:5 / span 4;background:var(--purple)">~7 weeks (2A + 2B)</div>
+    <div class="row">Level 3 · Advanced</div><div class="bar" style="grid-column:8 / span 3;background:var(--orange)">~5 weeks</div><div class="bar" style="grid-column:11 / span 3;background:var(--orange);opacity:.6">Project on an account</div>
+    <div class="row">Level 4 · Expert</div><div class="bar" style="grid-column:11 / span 3;background:var(--red);opacity:.75">6 months, once assigned →</div>
+  </div>
+  <p class="note">An intensive cohort starts when 4 or more people at the same level are on the bench. Someone who is assigned to an account mid-level joins the 6 h/week cohort of that level where they left off. Details in docs/04-schedule.md.</p>
+  <div class="footer"><span>Test Automation Academy</span><span>10</span></div>
+</section>
+
 <!-- 8. Milestones -->
 <section class="slide">
   <div class="label">Milestones</div>
@@ -217,7 +240,7 @@ td b { color: var(--ink); }
     <tr><td><b>M10</b></td><td>Level 2 graduates: UI and API frameworks on their teams' products</td><td>Suites in the CI of each participating team</td></tr>
     <tr><td><b>M12</b></td><td>Year 1 close against the TCoE goals</td><td>Report to the Steering Committee</td></tr>
   </table>
-  <div class="footer"><span>Test Automation Academy</span><span>10</span></div>
+  <div class="footer"><span>Test Automation Academy</span><span>11</span></div>
 </section>
 
 <!-- 9. Goals -->
@@ -245,7 +268,7 @@ td b { color: var(--ink); }
     </div>
   </div>
   <p class="note">The academy's own indicators are an initial proposal; they are adjusted with the data from the first cohort. The TCoE automation and efficiency goals (coverage, regression time, escaped defects) are reported per team as graduates apply what they learned.</p>
-  <div class="footer"><span>Test Automation Academy</span><span>11</span></div>
+  <div class="footer"><span>Test Automation Academy</span><span>12</span></div>
 </section>
 
 <!-- 10. Benefits -->
@@ -260,7 +283,7 @@ td b { color: var(--ink); }
     <div class="card"><h3>One way of working</h3><p>Same levels, patterns and standards across teams, whatever the tool: people and assets move from one project to another.</p></div>
     <div class="card"><h3>TCoE roles covered</h3><p>Levels 3 and 4 develop the Automation Consultants and Quality Champions the charter has pending.</p></div>
   </div>
-  <div class="footer"><span>Test Automation Academy</span><span>12</span></div>
+  <div class="footer"><span>Test Automation Academy</span><span>13</span></div>
 </section>
 
 <!-- 11. What is ready -->
@@ -283,7 +306,7 @@ td b { color: var(--ink); }
       <div class="card"><div class="figure" style="color:var(--orange)">6</div><p>leadership workshops</p></div>
     </div>
   </div>
-  <div class="footer"><span>Test Automation Academy</span><span>13</span></div>
+  <div class="footer"><span>Test Automation Academy</span><span>14</span></div>
 </section>
 
 <!-- 12. What is needed -->
@@ -310,7 +333,7 @@ td b { color: var(--ink); }
     </div>
   </div>
   <p class="note">The time commitments are estimates for cohorts of 8 to 12 people; they are adjusted with the first cohort.</p>
-  <div class="footer"><span>Test Automation Academy</span><span>14</span></div>
+  <div class="footer"><span>Test Automation Academy</span><span>15</span></div>
 </section>
 
 <!-- 13. Governance -->
@@ -322,7 +345,7 @@ td b { color: var(--ink); }
     <div class="card"><h3>Quarterly</h3><p><b>QE Steering Committee:</b> graduates per level, capability goals and impact on the teams' metrics.</p></div>
     <div class="card"><h3>Yearly</h3><p><b>Strategic Review:</b> a new placement exam to measure progress and adjust the year 2 plan.</p></div>
   </div>
-  <div class="footer"><span>Test Automation Academy</span><span>15</span></div>
+  <div class="footer"><span>Test Automation Academy</span><span>16</span></div>
 </section>
 
 <!-- 14. Next steps -->

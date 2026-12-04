@@ -5,7 +5,8 @@ A learning path for QA engineers who want to grow in automation, from zero
 
 - **Tool agnostic:** one curriculum, two exercise tracks for UI and API testing:
   **Playwright + TypeScript** and **Selenium + Java**. See [Tool tracks](docs/02-tracks.md).
-- **Format:** mixed. Short live sessions and self-paced labs.
+- **Format:** mixed. Short live sessions and self-paced labs, at ~6 h/week for people on an account
+  or ~30 h/week for people on the bench ([Mixed schedule](docs/04-schedule.md)).
 - **Levels:** 0 to 4, aligned with the *QA Experience Assessment Framework*.
 
 | Level | Name | Role at the end |
@@ -68,6 +69,7 @@ mvn test -Plevel0
 - [Placement exam](docs/01-placement-exam.md)
 - [Tool tracks](docs/02-tracks.md)
 - [Metrics: time, exit criteria and learning hours](docs/03-metrics.md)
+- [Mixed schedule: bench and assigned tracks](docs/04-schedule.md)
 - [Curriculum per level](docs/curriculum/README.md)
 - [Level 0 material](levels/level-0/README.md)
 - [Level 1 material](levels/level-1/README.md)
