@@ -16,6 +16,9 @@ Playwright tools as the example; each class guide shows the Java equivalent.
 | 3. Advanced | [level-3-advanced.md](level-3-advanced.md) | 150 h + real project | ~25 weeks |
 | 4. Expert | [level-4-expert.md](level-4-expert.md) | Mentoring | 6 months |
 
+Time on the bench (30 h/week), exit criteria side by side, and learner and presenter hours
+(learning hours) are in [Metrics](../03-metrics.md).
+
 ## Mixed format
 
 Each standard 6-hour week is split like this:

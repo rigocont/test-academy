@@ -67,6 +67,7 @@ mvn test -Plevel0
 - [Competency matrix per level](docs/00-competency-matrix.md)
 - [Placement exam](docs/01-placement-exam.md)
 - [Tool tracks](docs/02-tracks.md)
+- [Metrics: time, exit criteria and learning hours](docs/03-metrics.md)
 - [Curriculum per level](docs/curriculum/README.md)
 - [Level 0 material](levels/level-0/README.md)
 - [Level 1 material](levels/level-1/README.md)
