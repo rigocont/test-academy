@@ -1,3 +1,5 @@
+![Testing Practice · Test Automation Academy](../assets/brand/banner.jpg)
+
 # Presentation material
 
 PDFs ready for whoever teaches each class, and the academy's executive presentation.

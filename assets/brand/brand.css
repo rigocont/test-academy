@@ -1,0 +1,23 @@
+/* AQUA visual identity (from AQUA_Executive_Deck.pptx): Ubuntu, Capgemini blues, navy, light-blue panels.
+   Shared by the class PDFs (scripts/pdf-styles.css) and the executive presentation. */
+@font-face { font-family: 'Ubuntu'; font-weight: 300; src: url('fonts/Ubuntu-300.ttf') format('truetype'); }
+@font-face { font-family: 'Ubuntu'; font-weight: 400; src: url('fonts/Ubuntu-400.ttf') format('truetype'); }
+@font-face { font-family: 'Ubuntu'; font-weight: 400; font-style: italic; src: url('fonts/Ubuntu-400-italic.ttf') format('truetype'); }
+@font-face { font-family: 'Ubuntu'; font-weight: 500; src: url('fonts/Ubuntu-500.ttf') format('truetype'); }
+@font-face { font-family: 'Ubuntu'; font-weight: 700; src: url('fonts/Ubuntu-700.ttf') format('truetype'); }
+@font-face { font-family: 'Ubuntu Mono'; font-weight: 400; src: url('fonts/UbuntuMono-400.ttf') format('truetype'); }
+
+:root {
+  --aqua-blue: #0058AB;      /* primary */
+  --aqua-cyan: #1DB8F2;      /* vibrant accent */
+  --aqua-navy: #121A38;      /* dark panels and text on light */
+  --aqua-teal: #00828E;
+  --aqua-orange: #BE4D00;
+  --aqua-wine: #8F3237;
+  --aqua-ink: #212121;       /* body text */
+  --aqua-muted: #5F6368;     /* secondary text */
+  --aqua-panel: #EEF4FA;     /* light-blue panels */
+  --aqua-line: #C9D6E6;      /* borders */
+  --aqua-font: 'Ubuntu', 'Liberation Sans', Arial, sans-serif;
+  --aqua-mono: 'Ubuntu Mono', 'DejaVu Sans Mono', Consolas, monospace;
+}

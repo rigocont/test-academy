@@ -1,3 +1,5 @@
+![Testing Practice · Test Automation Academy](../assets/brand/banner.jpg)
+
 # Placement exam
 
 The exam uses questions A to D from `assesment.docx` to decide which level of the

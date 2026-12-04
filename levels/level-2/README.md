@@ -1,3 +1,5 @@
+![Testing Practice · Test Automation Academy](../../assets/brand/banner.jpg)
+
 # Level 2. Intermediate
 
 Class material for the [Level 2 curriculum](../../docs/curriculum/level-2-intermediate.md).

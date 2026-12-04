@@ -1,3 +1,5 @@
+![Testing Practice · Test Automation Academy](../assets/brand/banner.jpg)
+
 # Metrics: time, exit criteria and learning hours
 
 This document answers four questions for each level: how long it takes, how we know a person

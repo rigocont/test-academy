@@ -1,3 +1,5 @@
+![Testing Practice · Test Automation Academy](../../assets/brand/banner.jpg)
+
 # Level 3. Advanced
 
 Class material for the [Level 3 curriculum](../../docs/curriculum/level-3-advanced.md).

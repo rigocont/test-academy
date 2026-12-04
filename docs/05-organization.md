@@ -1,3 +1,5 @@
+![Testing Practice · Test Automation Academy](../assets/brand/banner.jpg)
+
 # Organization of the academy
 
 The academy has two leaders who **cannot follow it full time**, so the structure is built to

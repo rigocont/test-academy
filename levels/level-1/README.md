@@ -1,3 +1,5 @@
+![Testing Practice · Test Automation Academy](../../assets/brand/banner.jpg)
+
 # Level 1. Beginner
 
 Class material for the [Level 1 curriculum](../../docs/curriculum/level-1-beginner.md).

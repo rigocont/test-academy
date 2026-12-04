@@ -1,3 +1,5 @@
+![Testing Practice · Test Automation Academy](../assets/brand/banner.jpg)
+
 # Playwright + TypeScript track
 
 Exercises and labs of the academy with **TypeScript and Playwright Test** (UI and API).

@@ -1,3 +1,5 @@
+![Testing Practice · Test Automation Academy](../../assets/brand/banner.jpg)
+
 # Curriculum per level
 
 Each level has its own file with objectives, modules, hours, what is covered live and what

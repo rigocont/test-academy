@@ -1,3 +1,5 @@
+![Testing Practice · Test Automation Academy](../assets/brand/banner.jpg)
+
 # Mixed schedule: bench and assigned tracks
 
 The academy runs at two paces at the same time. The content, the labs, the exit criteria and the

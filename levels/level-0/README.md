@@ -1,3 +1,5 @@
+![Testing Practice · Test Automation Academy](../../assets/brand/banner.jpg)
+
 # Level 0. Foundations
 
 Class material for the [Level 0 curriculum](../../docs/curriculum/level-0-foundations.md).
