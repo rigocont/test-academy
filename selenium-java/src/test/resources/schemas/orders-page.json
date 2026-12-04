@@ -1,0 +1,5 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "TODO M3.5: describe this response. Until then this schema rejects everything.",
+  "not": {}
+}

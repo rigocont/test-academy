@@ -8,8 +8,10 @@ in every lab. When you finish, you have a project you can take to your team.
 
 > **Tracks.** The concepts of this level are the same for both [tool tracks](../../docs/02-tracks.md).
 > The framework and labs below are in the **Playwright + TypeScript** track, under `playwright-ts/level-2/`
-> (so `framework/` is `playwright-ts/level-2/framework/`). The Selenium + Java version
-> (Page Objects with WebDriver, JUnit 5 extensions in place of fixtures, REST Assured clients) is in progress.
+> (so `framework/` is `playwright-ts/level-2/framework/`). The **Selenium + Java** version is in
+> `selenium-java/`: the framework lives in `src/test/java/academy/framework/` (Page Objects with WebDriver,
+> a JUnit 5 extension in place of fixtures, REST Assured clients) and the labs in `academy/level2/`.
+> Each class guide has a "Selenium + Java track" section; see also [`selenium-java/README.md`](../../selenium-java/README.md).
 
 ```text
 framework/

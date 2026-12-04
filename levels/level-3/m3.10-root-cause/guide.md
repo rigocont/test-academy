@@ -35,6 +35,13 @@ problem is in the frontend, the backend, the environment or the test itself.
 2. Try your classifier with the error messages from your last failed CI run.
 3. **Deliverable:** the RCA of a real defect from your team using the [template](rca-template.md).
 
+## Selenium + Java track
+
+**Lab:** `selenium-java/src/test/java/academy/level3/m3_10_root_cause/`, code in `selenium-java/src/main/java/academy/level3/m3_10_root_cause/Exercise.java`.
+Run it with `mvn test -Dtest='academy/level3/m3_10_root_cause/**'` from `selenium-java/`.
+
+Complete `Exercise.java`. The messages are real Selenium, REST Assured and JUnit failures: `NoSuchElementException`, `TimeoutException`, `Expected status code <200> but was <500>`, `expected: <3> but was: <2>`. The order of the rules matters here too: a `TimeoutException` caused by a missing element is a locator problem.
+
 ## Review questions
 
 1. A UI test fails with a timeout waiting for a button. Give 3 possible causes in 3 different layers.

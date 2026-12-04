@@ -54,6 +54,17 @@ Complete `exercise.ts` and run `npx playwright test m2.1`. Then read
 `framework/pages/BasePage.ts` and `framework/components/Header.ts` and identify
 where there is inheritance and where there is composition.
 
+## Selenium + Java track
+
+**Lab:** `selenium-java/src/test/java/academy/level2/m2_1_applied_oop/`, code in `selenium-java/src/main/java/academy/level2/m2_1_applied_oop/`.
+Run it with `mvn test -Dtest='academy/level2/m2_1_applied_oop/**'` from `selenium-java/`.
+
+Complete `TextReport`, `JsonReport`, `TextReportWithSlow` and `Run`. `Report` is already the abstract base class.
+
+- Java says the same things with keywords: `abstract class`, `extends`, `@Override` and `super.format(...)`.
+- `Result` is a `record`, so nobody can change it. That is why `Run.results()` only has to copy the list (`List.copyOf`).
+- There is no JSON library in this exercise. Build the string yourself (`String.formatted`, `String.join`).
+
 ## Review questions
 
 1. Why is `Report` abstract?

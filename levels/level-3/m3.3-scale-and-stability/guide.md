@@ -45,6 +45,20 @@ npx playwright test --last-failed                  # only what failed
 3. **In your real suite:** run it with `--repeat-each=10`, classify each failure with the table above and
    fix the 3 most frequent ones. Measure the time before and after turning on `fullyParallel`.
 
+## Selenium + Java track
+
+**Lab:** `selenium-java/src/test/java/academy/level3/m3_3_scale_and_stability/`, code in `selenium-java/src/main/java/academy/level3/m3_3_scale_and_stability/Exercise.java`.
+Run it with `mvn test -Dtest='academy/level3/m3_3_scale_and_stability/**'` from `selenium-java/`.
+
+`Exercise.java` (shards and flakiness) and `StabilityLabTest.java`. Your lab must pass repeated (`@RepeatedTest(5)`) and in parallel:
+
+```bash
+mvn test -Dtest='academy/level3/m3_3_scale_and_stability/StabilityLabTest' \
+  -Djunit.jupiter.execution.parallel.enabled=true -Djunit.jupiter.execution.parallel.mode.default=concurrent
+```
+
+`Steps.step("pay order", () -> ...)` (in `academy/framework/support`) is the Java version of `test.step()`. For many browsers at once, Selenium Grid runs the browsers on other machines: you swap `ChromeDriver` for `RemoteWebDriver`.
+
 ## Review questions
 
 1. Why is `count()` dangerous in an assertion and `toHaveCount()` is not?

@@ -51,6 +51,27 @@
       <version>${rest-assured.version}</version>
       <scope>test</scope>
     </dependency>
+    <!-- Level 3: JSON Schema validation of API responses (M3.5). -->
+    <dependency>
+      <groupId>io.rest-assured</groupId>
+      <artifactId>json-schema-validator</artifactId>
+      <version>${rest-assured.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- Level 3: service virtualization, a fake or proxied API for the browser (M3.6). -->
+    <dependency>
+      <groupId>org.wiremock</groupId>
+      <artifactId>wiremock-standalone</artifactId>
+      <version>3.9.1</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- Level 3: polling an asynchronous API until a condition is true (M3.5). -->
+    <dependency>
+      <groupId>org.awaitility</groupId>
+      <artifactId>awaitility</artifactId>
+      <version>4.2.2</version>
+      <scope>test</scope>
+    </dependency>
     <!-- Lets REST Assured turn a Map or an object into a JSON body. -->
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
@@ -85,6 +106,14 @@
     <profile>
       <id>level1</id>
       <properties><tests.include>academy/level1/**/*Test.java</tests.include></properties>
+    </profile>
+    <profile>
+      <id>level2</id>
+      <properties><tests.include>academy/level2/**/*Test.java</tests.include></properties>
+    </profile>
+    <profile>
+      <id>level3</id>
+      <properties><tests.include>academy/level3/**/*Test.java</tests.include></properties>
     </profile>
   </profiles>
 </project>

@@ -45,6 +45,21 @@ like Robot Framework, or is built with high-level functions.
 Complete sections 2, 3 and 4 of `lab.spec.ts`: boundary values for the quantity,
 partitions of the customer name and cases from `products.csv`.
 
+## Selenium + Java track
+
+**Lab:** `selenium-java/src/test/java/academy/level2/m2_13_data_driven/`.
+Run it with `mvn test -Dtest='academy/level2/m2_13_data_driven/**'` from `selenium-java/`.
+
+In JUnit 5 you write the test once with `@ParameterizedTest` and give it a source of cases:
+
+| Source | When |
+|---|---|
+| `@CsvSource` | A few cases written in the test |
+| `@MethodSource` | Computed cases or objects (`Stream<Arguments>`) |
+| `@CsvFileSource(resources = "/data/products.csv", numLinesToSkip = 1)` | Cases from a file |
+
+`name = "zip code {2} ({0}) → {1}"` gives each case a readable name in the report. Solve `DataDrivenLabTest.java`.
+
 ## Review questions (Automation B question from the exam)
 
 1. What is the difference between a data-driven and a keyword-driven framework?

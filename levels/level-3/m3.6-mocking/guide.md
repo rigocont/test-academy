@@ -47,6 +47,13 @@ Solve `lab.spec.ts`. Run `npx playwright test m3.6`.
 **Challenge:** record a HAR of `/api/products` and write a test that runs without the server
 (turn it off and use `routeFromHAR` without `update`).
 
+## Selenium + Java track
+
+**Lab:** `selenium-java/src/test/java/academy/level3/m3_6_mocking/`.
+Run it with `mvn test -Dtest='academy/level3/m3_6_mocking/**'` from `selenium-java/`.
+
+Selenium cannot change the browser's requests by itself, so the lab puts a **WireMock** server between the browser and the store. By default WireMock forwards everything to the store (`proxiedFrom`). Each test adds a stub for `GET /api/products` that wins over it: a 500, invented data, `withFixedDelay(1500)` or `withFault(...)`. Solve `MockingLabTest.java`. Selenium 4 can also intercept requests through Chrome DevTools, but that depends on the exact Chrome version.
+
 ## Review questions
 
 1. Why does a mock of `/api/products` not affect `request.get('/api/products')`?

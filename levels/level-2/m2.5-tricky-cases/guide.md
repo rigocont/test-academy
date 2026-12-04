@@ -46,6 +46,23 @@ const path = await download.path();
 Solve the 7 pending tests in `lab.spec.ts`. For more practice, use
 `the-internet.herokuapp.com` (frames, multiple windows, uploads and downloads).
 
+## Selenium + Java track
+
+**Lab:** `selenium-java/src/test/java/academy/level2/m2_5_tricky_cases/`.
+Run it with `mvn test -Dtest='academy/level2/m2_5_tricky_cases/**'` from `selenium-java/`.
+
+Solve `TrickyCasesLabTest.java`.
+
+| Case | Selenium |
+|---|---|
+| alert, confirm, prompt | `wait.until(alertIsPresent())`, then `accept()`, `dismiss()` or `sendKeys()` |
+| New tab | `getWindowHandles()` and `switchTo().window(handle)` |
+| iframe | `wait.until(frameToBeAvailableAndSwitchToIt(...))`, then `switchTo().defaultContent()` to come back |
+| Upload | `sendKeys` with the absolute path on the `<input type="file">` |
+| Download | `Browser.chrome(downloads)` saves files in a folder you choose; wait until the file exists |
+
+Selenium does not close dialogs by itself. While a dialog is open, the next command fails with `UnhandledAlertException`.
+
 ## Review questions (Automation B question from the exam)
 
 1. How do you handle asynchronous behavior in UI automation?

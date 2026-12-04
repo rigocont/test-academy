@@ -53,6 +53,15 @@ await expect
 3. **In your framework:** add one schema per endpoint in `clients/schemas.ts` and validate inside the client,
    not in each test. That way every API test checks the contract without writing anything extra.
 
+## Selenium + Java track
+
+**Lab:** `selenium-java/src/test/java/academy/level3/m3_5_advanced_api/`, code in `selenium-java/src/test/resources/schemas/`.
+Run it with `mvn test -Dtest='academy/level3/m3_5_advanced_api/**'` from `selenium-java/`.
+
+Contracts are JSON Schema files in `src/test/resources/schemas/`. `error.json` is the example; you write `order.json`, `orders-page.json` and `report.json`. REST Assured checks them with `.body(matchesJsonSchemaInClasspath("schemas/order.json"))`. Use `"additionalProperties": false` so a new field is detected too.
+
+For the asynchronous report, use Awaitility instead of `Thread.sleep`: `await().atMost(Duration.ofSeconds(5)).until(() -> status(id), equalTo("ready"))`. Solve `AdvancedApiLabTest.java`.
+
 ## Review questions
 
 1. What does a schema detect that 5 separate `expect` calls do not?

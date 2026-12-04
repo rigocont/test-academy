@@ -43,6 +43,17 @@ tests/            ← speak in business language: "create paid order"
 2. **Redesign:** draw the layer diagram of your Level 2 framework. Mark every import that breaks the
    dependency rule and fix it. Deliver the diagram and the PR.
 
+## Selenium + Java track
+
+**Lab:** `selenium-java/src/test/java/academy/level3/m3_1_architecture/`, code in `selenium-java/src/main/java/academy/level3/m3_1_architecture/`.
+Run it with `mvn test -Dtest='academy/level3/m3_1_architecture/**'` from `selenium-java/`.
+
+Complete `OrderBuilder`, `Retry`, `Repository` and `UsersRepository`.
+
+- The builder returns `this` from each method. `build()` returns records and an unmodifiable list, so later changes to the builder do not touch an order that was already built.
+- `retry` is generic: `<T> T retry(Callable<T> action, int attempts)`.
+- `Repository<T extends HasId>` is a bounded generic: it only accepts types that have an `id()`.
+
 ## Review questions
 
 1. Why should a page not import an API client?

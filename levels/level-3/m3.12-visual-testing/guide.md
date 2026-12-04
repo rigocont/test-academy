@@ -43,6 +43,10 @@ Add 5 visual tests to your framework: product card, cart with 2 products, checko
 error, orders table (with a mask on the customer column) and the details dialog.
 This module has no `lab.spec.ts` in the repo because the reference images depend on each machine.
 
+## Selenium + Java track
+
+There is no Java lab for this module. Selenium takes screenshots (`TakesScreenshot`), but it does not compare them. For visual testing in Java you add a tool such as Applitools Eyes, Percy or ashot plus your own image comparison. Practice the concept in the Playwright track or with that tool.
+
 ## Review questions
 
 1. Why does a visual test pass on your Mac and fail on the Linux CI?

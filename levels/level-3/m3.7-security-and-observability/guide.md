@@ -45,6 +45,13 @@ Solve `lab.spec.ts`. Run `npx playwright test m3.7`.
 **Challenge:** remove `escapeHtml()` from `app/public/orders.html`, run the XSS test and confirm that it fails.
 Undo the change.
 
+## Selenium + Java track
+
+**Lab:** `selenium-java/src/test/java/academy/level3/m3_7_security_and_observability/`.
+Run it with `mvn test -Dtest='academy/level3/m3_7_security_and_observability/**'` from `selenium-java/`.
+
+Solve `SecurityLabTest.java`. The authorization matrix is two `@ParameterizedTest` with `@CsvSource`, using `given().request(Method.valueOf(method), route)`. For the XSS test, check with `executeScript("return window.xss")` that the injected code did not run.
+
 ## Review questions
 
 1. Why can 404 be a better answer than 403 when someone asks for another person's order?

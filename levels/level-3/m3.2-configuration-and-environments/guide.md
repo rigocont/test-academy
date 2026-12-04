@@ -54,6 +54,16 @@ $env:ENVIRONMENT="qa"; npx playwright test  # PowerShell
    `ENVIRONMENT=local` and with `BASE_URL=http://localhost:3100` (start a second server with
    `PORT=3100 npm run app`).
 
+## Selenium + Java track
+
+**Lab:** `selenium-java/src/test/java/academy/level3/m3_2_configuration_and_environments/`, code in `selenium-java/src/main/java/academy/level3/m3_2_configuration_and_environments/Exercise.java`.
+Run it with `mvn test -Dtest='academy/level3/m3_2_configuration_and_environments/**'` from `selenium-java/`.
+
+Two parts:
+
+1. `Exercise.java`: `loadEnvironment` and `maskSecrets`. In a real framework you would call `loadEnvironment(System.getenv("ENVIRONMENT"), System.getenv())`, or pass `-Denvironment=qa` to Maven.
+2. `SessionReuseLabTest.java`: the Selenium version of `storageState`. `@BeforeAll` logs in once and copies `localStorage`. You write `restore()`, which puts it into each new browser.
+
 ## Review questions
 
 1. Why is it a bad idea for an unknown environment to fall back to "local"?

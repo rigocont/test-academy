@@ -1,0 +1,88 @@
+# M3.4 Pipeline template for a Selenium + Java framework (Maven, JUnit 5).
+# Copy it to .github/workflows/e2e-tests.yml in YOUR repository and adjust what is marked with TODO.
+# This file does not run in this repo because it is not inside .github/workflows/.
+
+name: E2E tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment to run against
+        type: choice
+        options: [qa, staging]
+        default: qa
+
+# If you push another commit to the same PR, cancel the previous run.
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false # a failing shard does not cancel the others
+      # Maven has no --shard option: each shard is a set of test patterns.
+      # TODO: balance them with the durations of your last run (M3.3 splitIntoShards does exactly that).
+      matrix:
+        include:
+          - shard: api
+            tests: 'academy/**/*Api*Test.java'
+          - shard: ui-orders
+            tests: 'academy/**/*Orders*Test.java'
+          - shard: ui-rest
+            tests: 'academy/**/*Ui*Test.java'
+    env:
+      ENVIRONMENT: ${{ inputs.environment || 'qa' }}
+      API_TOKEN: ${{ secrets.API_TOKEN }} # TODO: create the secret in Settings > Secrets and variables > Actions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven # reuses the downloaded dependencies between runs
+      # GitHub's ubuntu runners already have Chrome and a matching ChromeDriver.
+      - name: Run shard ${{ matrix.shard }}
+        # rerunFailingTestsCount: a test that fails and then passes is reported as a flake, not hidden.
+        run: >
+          mvn -B --no-transfer-progress test
+          -Dtests.include='${{ matrix.tests }}'
+          -Dsurefire.rerunFailingTestsCount=2
+      - name: Upload JUnit XML results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-${{ matrix.shard }}
+          path: target/surefire-reports
+          retention-days: 14
+
+  report:
+    # Runs even if a shard fails, so there is always a report.
+    if: ${{ !cancelled() }}
+    needs: tests
+    runs-on: ubuntu-latest
+    permissions:
+      checks: write # to publish the results as a check on the PR
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: all-results
+          pattern: surefire-*
+      - name: Publish test report on the PR
+        uses: mikepenz/action-junit-report@v5
+        with:
+          report_paths: 'all-results/**/TEST-*.xml'
+      - name: Quality gate
+        # TODO: adjust the rule. Here: fail if more than 2 % of the tests are flaky.
+        # Surefire writes <flakyFailure> inside a test case that failed and then passed.
+        run: |
+          total=$(grep -ho '<testcase ' all-results/**/TEST-*.xml | wc -l)
+          flaky=$(grep -l '<flakyFailure' all-results/**/TEST-*.xml | xargs -r grep -c '<flakyFailure' | awk '{s+=$1} END {print s+0}')
+          echo "Tests: $total, flaky: $flaky"
+          awk -v t="$total" -v f="$flaky" 'BEGIN { if (t > 0 && f * 100 / t > 2) { print "More than 2% flaky"; exit 1 } }'

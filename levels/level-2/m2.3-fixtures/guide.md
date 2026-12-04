@@ -41,6 +41,23 @@ Run `npx playwright test m2.3`.
 **Challenge:** count the lines in `m2.2-page-object-model/lab.spec.ts` and in `m2.3-fixtures/lab.spec.ts`
 for the same tests.
 
+## Selenium + Java track
+
+**Lab:** `selenium-java/src/test/java/academy/level2/m2_3_fixtures/`, code in `selenium-java/src/test/java/academy/framework/Fixtures.java`.
+Run it with `mvn test -Dtest='academy/level2/m2_3_fixtures/**'` from `selenium-java/`.
+
+JUnit 5 has no fixtures, but an **extension** does the same job. `StoreExtension` is already complete. It opens Chrome only if the test asks for a page, it injects the parameters the test asks for, and it closes the browser afterwards. You complete `productsPage`, `cartPage` and `checkoutPage` in `Fixtures.java`.
+
+```java
+@ExtendWith(StoreExtension.class)
+class FixturesLabTest {
+    @Test
+    void addToCart(ProductsPage productsPage, CartPage cartPage, WebDriverWait wait) { ... }
+}
+```
+
+`@UseUser("admin")` on a class or a method does what `test.use({ user: 'admin' })` does.
+
 ## Review questions
 
 1. What is the difference between a fixture and a `beforeEach`?

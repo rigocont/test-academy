@@ -38,6 +38,16 @@ The framework's `orders` fixture already hands over an `OrdersClient` with the t
 
 Complete `framework/clients/OrdersClient.ts`. Run `npx playwright test m2.12`.
 
+## Selenium + Java track
+
+**Lab:** `selenium-java/src/test/java/academy/level2/m2_12_api_clients/`, code in `selenium-java/src/test/java/academy/framework/clients/OrdersClient.java`.
+Run it with `mvn test -Dtest='academy/level2/m2_12_api_clients/**'` from `selenium-java/`.
+
+The tests in `ApiClientsLabTest.java` are already written. Complete `OrdersClient`. `ApiClient` (base class with the `RequestSpecification`), the Jackson records in `Types` and `Generators` are complete.
+
+- Methods that return `Response` check nothing, so tests can check errors.
+- The `...Ok` methods check the code and return the typed body: `.extract().as(Order.class)`. For a generic type, use `.as(new TypeRef<Paged<Order>>() {})`.
+
 ## Review questions
 
 1. What does a test gain by using the client instead of `request` directly?
