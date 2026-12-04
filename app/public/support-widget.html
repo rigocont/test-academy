@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Support</title><link rel="stylesheet" href="/styles.css"></head>
+<body style="padding: 12px">
+  <form id="support" novalidate>
+    <label>Your question <input name="question"></label>
+    <button type="submit">Send question</button>
+  </form>
+  <p id="response" role="status"></p>
+<script>
+  document.getElementById('support').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const question = e.target.question.value.trim();
+    document.getElementById('response').textContent = question
+      ? `We received your question: "${question}". Ticket S-${question.length}${question.length * 7}`
+      : 'Type your question before sending';
+  });
+</script>
+</body>
+</html>

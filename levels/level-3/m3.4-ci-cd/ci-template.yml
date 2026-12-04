@@ -1,0 +1,84 @@
+# M3.4 Pipeline template for a Playwright framework.
+# Copy it to .github/workflows/e2e-tests.yml in YOUR repository and adjust what is marked with TODO.
+# This file does not run in this repo because it is not inside .github/workflows/.
+
+name: E2E tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment to run against
+        type: choice
+        options: [qa, staging]
+        default: qa
+
+# If you push another commit to the same PR, cancel the previous run.
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false # a failing shard does not cancel the others
+      matrix:
+        shard: [1, 2, 3, 4]
+    env:
+      ENVIRONMENT: ${{ inputs.environment || 'qa' }}
+      API_TOKEN: ${{ secrets.API_TOKEN }} # TODO: create the secret in Settings > Secrets and variables > Actions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install browsers
+        run: npx playwright install --with-deps chromium
+      - name: Run shard ${{ matrix.shard }} of 4
+        # blob: an intermediate format that is later merged into a single HTML report.
+        run: npx playwright test --shard=${{ matrix.shard }}/4 --reporter=blob
+      - name: Upload partial report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: blob-${{ matrix.shard }}
+          path: blob-report
+          retention-days: 1
+
+  report:
+    # Runs even if a shard fails, so there is always a report.
+    if: ${{ !cancelled() }}
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          path: all-blobs
+          pattern: blob-*
+          merge-multiple: true
+      - name: Merge reports
+        run: npx playwright merge-reports --reporter=html,json ./all-blobs
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: results.json
+      - name: Publish HTML report (includes the traces of the failures)
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 14
+      - name: Quality gate
+        # TODO: adjust the rule. Here: fail if more than 2 % of the tests are flaky.
+        run: node scripts/quality-gate.mjs results.json --max-flaky=2

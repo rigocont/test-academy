@@ -1,35 +1,35 @@
-// Tienda de práctica de la academia.
-// Servidor sin dependencias: sirve las páginas de app/public y una API REST en memoria.
-// Uso: node app/server.mjs   (puerto 3000 por defecto, o PUERTO=4000)
+// The academy's practice store.
+// Dependency-free server: serves the pages in app/public and an in-memory REST API.
+// Usage: node app/server.mjs   (port 3000 by default, or PORT=4000)
 
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
-import { atenderPedidos } from './pedidos.mjs';
+import { handleOrders } from './orders.mjs';
 
-const PUERTO = Number(process.env.PUERTO ?? 3000);
-const CARPETA_PUBLICA = join(fileURLToPath(new URL('.', import.meta.url)), 'public');
+const PORT = Number(process.env.PORT ?? 3000);
+const PUBLIC_DIR = join(fileURLToPath(new URL('.', import.meta.url)), 'public');
 
-const PRODUCTOS = [
-  { id: 1, nombre: 'Mochila de viaje', precio: 899, categoria: 'accesorios' },
-  { id: 2, nombre: 'Lámpara de escritorio', precio: 459, categoria: 'hogar' },
-  { id: 3, nombre: 'Audífonos inalámbricos', precio: 1299, categoria: 'electronica' },
-  { id: 4, nombre: 'Taza térmica', precio: 249, categoria: 'hogar' },
-  { id: 5, nombre: 'Teclado mecánico', precio: 1599, categoria: 'electronica' },
-  { id: 6, nombre: 'Cuaderno de notas', precio: 99, categoria: 'papeleria' },
+const PRODUCTS = [
+  { id: 1, name: 'Travel backpack', price: 899, category: 'accessories' },
+  { id: 2, name: 'Desk lamp', price: 459, category: 'home' },
+  { id: 3, name: 'Wireless headphones', price: 1299, category: 'electronics' },
+  { id: 4, name: 'Thermal mug', price: 249, category: 'home' },
+  { id: 5, name: 'Mechanical keyboard', price: 1599, category: 'electronics' },
+  { id: 6, name: 'Notebook', price: 99, category: 'stationery' },
 ];
 
-const USUARIOS_INICIALES = [
-  { id: 1, nombre: 'Ana López', correo: 'ana@ejemplo.com', rol: 'admin' },
-  { id: 2, nombre: 'Luis Pérez', correo: 'luis@ejemplo.com', rol: 'qa' },
+const INITIAL_USERS = [
+  { id: 1, name: 'Ana López', email: 'ana@example.com', role: 'admin' },
+  { id: 2, name: 'Luis Pérez', email: 'luis@example.com', role: 'qa' },
 ];
 
-let usuarios = structuredClone(USUARIOS_INICIALES);
-let siguienteId = 3;
+let users = structuredClone(INITIAL_USERS);
+let nextId = 3;
 
-const TIPOS = {
+const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -37,110 +37,110 @@ const TIPOS = {
   '.csv': 'text/csv; charset=utf-8',
 };
 
-const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function json(res, status, cuerpo) {
+function json(res, status, body) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
-  res.end(cuerpo === undefined ? '' : JSON.stringify(cuerpo));
+  res.end(body === undefined ? '' : JSON.stringify(body));
 }
 
-async function leerCuerpo(req) {
-  let datos = '';
-  for await (const parte of req) datos += parte;
-  if (!datos) return {};
+async function readBody(req) {
+  let data = '';
+  for await (const chunk of req) data += chunk;
+  if (!data) return {};
   try {
-    return JSON.parse(datos);
+    return JSON.parse(data);
   } catch {
     return null;
   }
 }
 
-function validarUsuario(datos) {
-  if (!datos || typeof datos !== 'object') return 'El cuerpo debe ser JSON válido';
-  if (!datos.nombre || typeof datos.nombre !== 'string') return 'El nombre es obligatorio';
-  if (!datos.correo || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(datos.correo)) return 'El correo no es válido';
+function validateUser(data) {
+  if (!data || typeof data !== 'object') return 'The body must be valid JSON';
+  if (!data.name || typeof data.name !== 'string') return 'Name is required';
+  if (!data.email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) return 'Email is not valid';
   return null;
 }
 
 async function api(req, res, url) {
-  const partes = url.pathname.split('/').filter(Boolean); // ['api', 'productos', '3']
-  const recurso = partes[1];
-  const id = partes[2] ? Number(partes[2]) : undefined;
+  const parts = url.pathname.split('/').filter(Boolean); // ['api', 'products', '3']
+  const resource = parts[1];
+  const id = parts[2] ? Number(parts[2]) : undefined;
 
-  if (recurso === 'productos' && req.method === 'GET') {
-    // Retraso a propósito para practicar esperas (se puede cambiar con ?retraso=ms).
-    await esperar(Number(url.searchParams.get('retraso') ?? 600));
+  if (resource === 'products' && req.method === 'GET') {
+    // Deliberate delay to practice waits (can be changed with ?delay=ms).
+    await wait(Number(url.searchParams.get('delay') ?? 600));
     if (id === undefined) {
-      const categoria = url.searchParams.get('categoria');
-      return json(res, 200, categoria ? PRODUCTOS.filter((p) => p.categoria === categoria) : PRODUCTOS);
+      const category = url.searchParams.get('category');
+      return json(res, 200, category ? PRODUCTS.filter((p) => p.category === category) : PRODUCTS);
     }
-    const producto = PRODUCTOS.find((p) => p.id === id);
-    return producto ? json(res, 200, producto) : json(res, 404, { error: 'Producto no encontrado' });
+    const product = PRODUCTS.find((p) => p.id === id);
+    return product ? json(res, 200, product) : json(res, 404, { error: 'Product not found' });
   }
 
-  if (recurso === 'usuarios') {
-    if (req.method === 'GET' && id === undefined) return json(res, 200, usuarios);
+  if (resource === 'users') {
+    if (req.method === 'GET' && id === undefined) return json(res, 200, users);
     if (req.method === 'GET') {
-      const usuario = usuarios.find((u) => u.id === id);
-      return usuario ? json(res, 200, usuario) : json(res, 404, { error: 'Usuario no encontrado' });
+      const user = users.find((u) => u.id === id);
+      return user ? json(res, 200, user) : json(res, 404, { error: 'User not found' });
     }
     if (req.method === 'POST' && id === undefined) {
-      const datos = await leerCuerpo(req);
-      const error = validarUsuario(datos);
+      const data = await readBody(req);
+      const error = validateUser(data);
       if (error) return json(res, 400, { error });
-      const nuevo = { id: siguienteId++, nombre: datos.nombre, correo: datos.correo, rol: datos.rol ?? 'qa' };
-      usuarios.push(nuevo);
-      return json(res, 201, nuevo);
+      const created = { id: nextId++, name: data.name, email: data.email, role: data.role ?? 'qa' };
+      users.push(created);
+      return json(res, 201, created);
     }
     if (req.method === 'DELETE' && id !== undefined) {
-      const antes = usuarios.length;
-      usuarios = usuarios.filter((u) => u.id !== id);
-      return usuarios.length < antes ? json(res, 204) : json(res, 404, { error: 'Usuario no encontrado' });
+      const before = users.length;
+      users = users.filter((u) => u.id !== id);
+      return users.length < before ? json(res, 204) : json(res, 404, { error: 'User not found' });
     }
   }
 
-  if (await atenderPedidos(req, res, url, { json, leerCuerpo, productos: PRODUCTOS })) return;
+  if (await handleOrders(req, res, url, { json, readBody, products: PRODUCTS })) return;
 
-  if (recurso === 'reiniciar' && req.method === 'POST') {
-    usuarios = structuredClone(USUARIOS_INICIALES);
-    siguienteId = 3;
+  if (resource === 'reset' && req.method === 'POST') {
+    users = structuredClone(INITIAL_USERS);
+    nextId = 3;
     return json(res, 204);
   }
 
-  return json(res, 404, { error: 'Ruta no encontrada' });
+  return json(res, 404, { error: 'Route not found' });
 }
 
-async function archivo(res, ruta) {
-  const relativa = ruta === '/' ? 'index.html' : ruta.slice(1);
-  const completa = normalize(join(CARPETA_PUBLICA, relativa));
-  if (!completa.startsWith(CARPETA_PUBLICA)) return json(res, 403, { error: 'Prohibido' });
+async function serveFile(res, path) {
+  const relative = path === '/' ? 'index.html' : path.slice(1);
+  const full = normalize(join(PUBLIC_DIR, relative));
+  if (!full.startsWith(PUBLIC_DIR)) return json(res, 403, { error: 'Forbidden' });
   try {
-    const contenido = await readFile(completa);
-    res.writeHead(200, { 'Content-Type': TIPOS[extname(completa)] ?? 'application/octet-stream' });
-    res.end(contenido);
+    const content = await readFile(full);
+    res.writeHead(200, { 'Content-Type': TYPES[extname(full)] ?? 'application/octet-stream' });
+    res.end(content);
   } catch {
     res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-    res.end('<h1>Página no encontrada</h1>');
+    res.end('<h1>Page not found</h1>');
   }
 }
 
 createServer(async (req, res) => {
-  const url = new URL(req.url ?? '/', `http://localhost:${PUERTO}`);
-  // Observabilidad: cada respuesta lleva un id de correlación. Si el cliente manda
-  // X-Request-Id se reutiliza; si no, se genera uno. También queda en el log del servidor.
-  const idPeticion = String(req.headers['x-request-id'] ?? randomUUID());
-  res.setHeader('X-Request-Id', idPeticion);
-  if (url.pathname.startsWith('/api/') && process.env.LOG_PETICIONES) {
-    console.log(`[${idPeticion}] ${req.method} ${url.pathname}`);
+  const url = new URL(req.url ?? '/', `http://localhost:${PORT}`);
+  // Observability: every response carries a correlation id. If the client sends
+  // X-Request-Id it is reused; otherwise one is generated. It also goes to the server log.
+  const requestId = String(req.headers['x-request-id'] ?? randomUUID());
+  res.setHeader('X-Request-Id', requestId);
+  if (url.pathname.startsWith('/api/') && process.env.LOG_REQUESTS) {
+    console.log(`[${requestId}] ${req.method} ${url.pathname}`);
   }
   try {
-    if (url.pathname === '/salud') return json(res, 200, { estado: 'ok' });
+    if (url.pathname === '/health') return json(res, 200, { status: 'ok' });
     if (url.pathname.startsWith('/api/')) return await api(req, res, url);
-    return await archivo(res, url.pathname);
+    return await serveFile(res, url.pathname);
   } catch (e) {
     console.error(e);
-    return json(res, 500, { error: 'Error interno' });
+    return json(res, 500, { error: 'Internal error' });
   }
-}).listen(PUERTO, () => {
-  console.log(`Tienda de práctica en http://localhost:${PUERTO}`);
+}).listen(PORT, () => {
+  console.log(`Practice store at http://localhost:${PORT}`);
 });

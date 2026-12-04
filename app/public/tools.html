@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>QA Store | Tools</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<main>
+  <h1>Tools</h1>
+  <p>Tricky cases to practice in Level 2: dialogs, new tabs, iframes and files.</p>
+
+  <section class="block" aria-labelledby="t-dialogs">
+    <h2 id="t-dialogs">Browser dialogs</h2>
+    <button type="button" id="alert">Show alert</button>
+    <button type="button" id="confirm">Empty cart</button>
+    <button type="button" id="rename">Rename list</button>
+    <p id="dialog-result" role="status"></p>
+  </section>
+
+  <section class="block" aria-labelledby="t-tabs">
+    <h2 id="t-tabs">New tabs</h2>
+    <a href="/manual.html" target="_blank" rel="noopener">Open user manual</a>
+  </section>
+
+  <section class="block" aria-labelledby="t-iframe">
+    <h2 id="t-iframe">Support widget (iframe)</h2>
+    <iframe src="/support-widget.html" title="Support"></iframe>
+  </section>
+
+  <section class="block" aria-labelledby="t-files">
+    <h2 id="t-files">Files</h2>
+    <label>Upload products file <input type="file" id="file" accept=".csv"></label>
+    <p id="file-result" role="status"></p>
+    <button type="button" id="download">Download inventory</button>
+  </section>
+</main>
+<script src="/app.js"></script>
+<script>
+  Store.requireSession();
+  header();
+  const result = document.getElementById('dialog-result');
+  document.getElementById('alert').addEventListener('click', () => {
+    alert('This is a test alert');
+    result.textContent = 'Alert closed';
+  });
+  document.getElementById('confirm').addEventListener('click', () => {
+    if (confirm('Are you sure you want to empty the cart?')) {
+      Store.saveCart([]);
+      result.textContent = 'Cart emptied';
+    } else {
+      result.textContent = 'Cart kept';
+    }
+  });
+  document.getElementById('rename').addEventListener('click', () => {
+    const name = prompt('New list name', 'My list');
+    result.textContent = name ? `List renamed to "${name}"` : 'No changes';
+  });
+
+  document.getElementById('file').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    const text = await file.text();
+    const rows = text.trim().split('\n').slice(1).filter(Boolean);
+    document.getElementById('file-result').textContent = `${file.name}: ${rows.length} products loaded`;
+  });
+
+  document.getElementById('download').addEventListener('click', async () => {
+    const products = await (await fetch('/api/products?delay=0')).json();
+    const csv = 'id,name,price,category\n' + products.map((p) => `${p.id},${p.name},${p.price},${p.category}`).join('\n') + '\n';
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    link.download = 'inventory.csv';
+    link.click();
+  });
+</script>
+</body>
+</html>

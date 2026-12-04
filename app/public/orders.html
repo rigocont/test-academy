@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>QA Store | Orders</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<main>
+  <h1>Orders</h1>
+  <div class="pagination">
+    <label>Search customer <input type="search" id="customer"></label>
+    <label>Status
+      <select id="status">
+        <option value="">All</option>
+        <option value="pending">Pending</option>
+        <option value="paid">Paid</option>
+        <option value="shipped">Shipped</option>
+        <option value="delivered">Delivered</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </label>
+  </div>
+  <table aria-label="Orders">
+    <thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Total</th><th>Actions</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p id="no-orders" hidden>No orders match those filters</p>
+  <nav class="pagination" aria-label="Pagination">
+    <button type="button" class="secondary" id="previous">Previous</button>
+    <span id="current-page"></span>
+    <button type="button" class="secondary" id="next">Next</button>
+  </nav>
+</main>
+
+<dialog id="details" aria-labelledby="details-title">
+  <h2 id="details-title"></h2>
+  <dl>
+    <dt>Customer</dt><dd data-testid="detail-customer"></dd>
+    <dt>Zip code</dt><dd data-testid="detail-zip"></dd>
+    <dt>Status</dt><dd data-testid="detail-status"></dd>
+    <dt>Total</dt><dd data-testid="detail-total"></dd>
+    <dt>Notes</dt><dd data-testid="detail-notes"></dd>
+  </dl>
+  <button type="button" id="pay">Mark as paid</button>
+  <button type="button" class="secondary" id="close">Close</button>
+  <p role="alert" class="error-message" id="detail-error"></p>
+</dialog>
+
+<script src="/app.js"></script>
+<script>
+  Store.requireSession();
+  if (!Store.token()) location.href = '/';
+  header();
+  const PER_PAGE = 5;
+  const escapeHtml = (text) =>
+    String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  let page = 1;
+  let total = 0;
+  let openOrder = null;
+
+  const api = (path, options = {}) =>
+    fetch(path, {
+      ...options,
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + Store.token(), ...(options.headers ?? {}) },
+    });
+
+  async function load() {
+    const params = new URLSearchParams({ page, perPage: PER_PAGE });
+    const status = document.getElementById('status').value;
+    const customer = document.getElementById('customer').value;
+    if (status) params.set('status', status);
+    if (customer) params.set('customer', customer);
+    const response = await api('/api/orders?' + params);
+    if (response.status === 401) { Store.logOut(); return; }
+    const body = await response.json();
+    total = body.total;
+    const tbody = document.querySelector('tbody');
+    tbody.innerHTML = '';
+    for (const o of body.data) {
+      const tr = document.createElement('tr');
+      // The data comes from users: it is escaped to prevent XSS (see M3.7).
+      tr.innerHTML = `<td>#${o.id}</td><td>${escapeHtml(o.customer)}</td><td><span class="status">${o.status}</span></td>
+        <td>${Store.price(o.total)}</td><td><button type="button" class="secondary">View details</button></td>`;
+      tr.querySelector('button').addEventListener('click', () => openDetails(o.id));
+      tbody.append(tr);
+    }
+    const pages = Math.max(1, Math.ceil(total / PER_PAGE));
+    document.getElementById('current-page').textContent = `Page ${page} of ${pages}`;
+    document.getElementById('previous').disabled = page <= 1;
+    document.getElementById('next').disabled = page >= pages;
+    document.getElementById('no-orders').hidden = body.data.length > 0;
+  }
+
+  async function openDetails(id) {
+    openOrder = await (await api('/api/orders/' + id)).json();
+    document.getElementById('details-title').textContent = 'Order #' + openOrder.id;
+    document.querySelector('[data-testid="detail-customer"]').textContent = openOrder.customer;
+    document.querySelector('[data-testid="detail-zip"]').textContent = openOrder.zip;
+    document.querySelector('[data-testid="detail-status"]').textContent = openOrder.status;
+    document.querySelector('[data-testid="detail-total"]').textContent = Store.price(openOrder.total);
+    document.querySelector('[data-testid="detail-notes"]').textContent = openOrder.notes || 'No notes';
+    document.getElementById('detail-error').textContent = '';
+    document.getElementById('details').showModal();
+  }
+
+  document.getElementById('pay').addEventListener('click', async () => {
+    const r = await api('/api/orders/' + openOrder.id, { method: 'PATCH', body: JSON.stringify({ status: 'paid' }) });
+    const data = await r.json();
+    if (!r.ok) { document.getElementById('detail-error').textContent = data.error; return; }
+    document.querySelector('[data-testid="detail-status"]').textContent = data.status;
+    load();
+  });
+  document.getElementById('close').addEventListener('click', () => document.getElementById('details').close());
+  document.getElementById('previous').addEventListener('click', () => { page--; load(); });
+  document.getElementById('next').addEventListener('click', () => { page++; load(); });
+  document.getElementById('status').addEventListener('change', () => { page = 1; load(); });
+  document.getElementById('customer').addEventListener('input', () => { page = 1; load(); });
+  load();
+</script>
+</body>
+</html>

@@ -1,76 +1,76 @@
-# Academia de Automatización de Pruebas
+# Test Automation Academy
 
-Ruta de aprendizaje para ingenieros QA que quieren crecer en automatización, desde cero
-(sin programar) hasta nivel experto.
+A learning path for QA engineers who want to grow in automation, from zero
+(no programming) to expert level.
 
-- **Stack:** TypeScript + Playwright, para pruebas de UI y de API.
-- **Formato:** mixto. Sesiones en vivo cortas y labs autoguiados.
-- **Niveles:** 0 a 4, alineados con el *QA Experience Assessment Framework*.
+- **Stack:** TypeScript + Playwright, for UI and API testing.
+- **Format:** mixed. Short live sessions and self-paced labs.
+- **Levels:** 0 to 4, aligned with the *QA Experience Assessment Framework*.
 
-| Nivel | Nombre | Rol al terminar |
+| Level | Name | Role at the end |
 |---|---|---|
-| 0 | Bases | Listo para automatizar |
+| 0 | Foundations | Ready to automate |
 | 1 | Beginner | QA Jr |
 | 2 | Intermediate | QA Mid |
 | 3 | Advanced | QA Sr |
 | 4 | Expert | Lead / Principal |
 
-## Cómo empezar
+## Getting started
 
-Necesitas Node.js 20 o mayor y Git.
+You need Node.js 20 or later and Git.
 
 ```bash
 git clone https://github.com/rigocont/test-academy.git
 cd test-academy
 npm install
 npx playwright install chromium
-npm run test:nivel0     # ejercicios del Nivel 0 (al inicio casi todos fallan: es normal)
-npm run app             # abre la tienda de práctica en http://localhost:3000
+npm run test:level0     # Level 0 exercises (at first almost all of them fail: that is normal)
+npm run app             # opens the practice store at http://localhost:3000
 ```
 
-## Estructura del repo
+## Repo structure
 
-| Carpeta | Qué hay |
+| Folder | What is in it |
 |---|---|
-| `docs/` | Matriz de competencias, examen de ubicación y temario por nivel |
-| `niveles/nivel-0/` | Guías de clase y ejercicios de TypeScript con pruebas que validan |
-| `niveles/nivel-1/` | Guías de clase y labs de Playwright (UI y API) |
-| `niveles/nivel-2/` | Framework propio (Page Objects, fixtures, clientes de API) y sus labs |
-| `niveles/nivel-3/` | Arquitectura, ambientes, CI/CD, mocking, esquemas, seguridad, estrategia y métricas |
-| `niveles/nivel-4/` | Talleres de liderazgo, mentoría y plantillas de entregables |
-| `material-ponente/` | PDF de exposición por clase (diapositivas y notas para el ponente) y presentación ejecutiva |
-| `app/` | Tienda de práctica: login, productos, carrito, checkout, pedidos, herramientas y API REST con token, sin dependencias |
-| `scripts/` | `verificar-soluciones.mjs`: comprueba que todas las soluciones pasan |
+| `docs/` | Competency matrix, placement exam and curriculum per level |
+| `levels/level-0/` | Class guides and TypeScript exercises with tests that check them |
+| `levels/level-1/` | Class guides and Playwright labs (UI and API) |
+| `levels/level-2/` | Your own framework (Page Objects, fixtures, API clients) and its labs |
+| `levels/level-3/` | Architecture, environments, CI/CD, mocking, schemas, security, strategy and metrics |
+| `levels/level-4/` | Leadership workshops, mentoring and deliverable templates |
+| `presenter-material/` | Presentation PDF per class (slides and presenter notes) and the executive presentation |
+| `app/` | Practice store: login, products, cart, checkout, orders, tools and a REST API with a token, no dependencies |
+| `scripts/` | `verify-solutions.mjs`: checks that every solution passes; `generate-pdfs.mjs`: builds the PDFs |
 
-| Comando | Qué hace |
+| Command | What it does |
 |---|---|
-| `npm run test:nivel0` a `test:nivel3` | Corre los ejercicios o labs de un nivel |
-| `npx playwright test m1.3 --ui` | Corre un módulo en modo UI |
-| `npm run app` | Levanta la tienda de práctica |
-| `npm run reporte` | Abre el último reporte HTML |
-| `npm run pdfs` | Regenera los PDF de exposición y la presentación ejecutiva |
-| `npm run verificar-soluciones` | Para instructores: corre las pruebas con las soluciones de referencia |
+| `npm run test:level0` to `test:level3` | Runs the exercises or labs of a level |
+| `npx playwright test m1.3 --ui` | Runs one module in UI mode |
+| `npm run app` | Starts the practice store |
+| `npm run report` | Opens the last HTML report |
+| `npm run pdfs` | Regenerates the presentation PDFs and the executive presentation |
+| `npm run verify-solutions` | For instructors: runs the tests with the reference solutions |
 
-> Las soluciones (`solucion.ts`, `solucion.spec.ts` y `*.solucion.ts`) están en el mismo repo para que los
-> instructores las mantengan junto al material. Para un grupo real conviene publicar a los
-> alumnos una copia sin esas carpetas o mover las soluciones a un repo privado.
+> The solutions (`solution.ts`, `solution.spec.ts` and `*.solution.ts`) are in the same repo so that
+> instructors maintain them next to the material. For a real group it is better to publish a copy
+> for the learners without those files, or move the solutions to a private repo.
 
-## Documentos
+## Documents
 
-- [Matriz de competencias por nivel](docs/00-matriz-competencias.md)
-- [Examen de ubicación](docs/01-examen-ubicacion.md)
-- [Temario por nivel](docs/temario/README.md)
-- [Material del Nivel 0](niveles/nivel-0/README.md)
-- [Material del Nivel 1](niveles/nivel-1/README.md)
-- [Material del Nivel 2](niveles/nivel-2/README.md)
-- [Material del Nivel 3](niveles/nivel-3/README.md)
-- [Programa del Nivel 4](niveles/nivel-4/README.md)
-- [Material de exposición en PDF](material-ponente/README.md)
-- [Presentación ejecutiva (PDF)](material-ponente/academia-presentacion-ejecutiva.pdf)
+- [Competency matrix per level](docs/00-competency-matrix.md)
+- [Placement exam](docs/01-placement-exam.md)
+- [Curriculum per level](docs/curriculum/README.md)
+- [Level 0 material](levels/level-0/README.md)
+- [Level 1 material](levels/level-1/README.md)
+- [Level 2 material](levels/level-2/README.md)
+- [Level 3 material](levels/level-3/README.md)
+- [Level 4 program](levels/level-4/README.md)
+- [Presentation material in PDF](presenter-material/README.md)
+- [Executive presentation (PDF)](presenter-material/academy-executive-presentation.pdf)
 
-## Estado
+## Status
 
-1. ✅ Matriz de competencias y examen de ubicación
-2. ✅ Temario detallado por nivel
-3. ✅ Material piloto de Nivel 0 y Nivel 1
-4. ✅ Material de Niveles 2 a 4
+1. ✅ Competency matrix and placement exam
+2. ✅ Detailed curriculum per level
+3. ✅ Pilot material for Level 0 and Level 1
+4. ✅ Material for Levels 2 to 4

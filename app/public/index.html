@@ -1,39 +1,39 @@
 <!doctype html>
-<html lang="es">
-<head><meta charset="utf-8"><title>Tienda QA | Iniciar sesión</title><link rel="stylesheet" href="/estilos.css"></head>
+<html lang="en">
+<head><meta charset="utf-8"><title>QA Store | Sign in</title><link rel="stylesheet" href="/styles.css"></head>
 <body>
 <main>
-  <h1>Iniciar sesión</h1>
+  <h1>Sign in</h1>
   <form id="login" novalidate>
-    <label>Usuario <input name="usuario" autocomplete="username"></label>
-    <label>Contraseña <input name="contrasena" type="password" autocomplete="current-password"></label>
-    <button type="submit">Entrar</button>
-    <p role="alert" class="mensaje-error" id="error"></p>
+    <label>Username <input name="username" autocomplete="username"></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password"></label>
+    <button type="submit">Log in</button>
+    <p role="alert" class="error-message" id="error"></p>
   </form>
-  <p>Usuarios de práctica: <code>estandar</code>, <code>bloqueado</code> y <code>lento</code>. Contraseña: <code>secreto123</code>.</p>
+  <p>Practice users: <code>standard</code>, <code>locked</code> and <code>slow</code>. Password: <code>secret123</code>.</p>
 </main>
 <script>
-  const USUARIOS = { estandar: 'activo', bloqueado: 'bloqueado', lento: 'lento', admin: 'activo' };
+  const USERS = { standard: 'active', locked: 'locked', slow: 'slow', admin: 'active' };
   document.getElementById('login').addEventListener('submit', (e) => {
     e.preventDefault();
-    const usuario = e.target.usuario.value.trim();
-    const contrasena = e.target.contrasena.value;
+    const username = e.target.username.value.trim();
+    const password = e.target.password.value;
     const error = document.getElementById('error');
-    if (!usuario || !contrasena) { error.textContent = 'Usuario y contraseña son obligatorios'; return; }
-    if (!(usuario in USUARIOS) || contrasena !== 'secreto123') { error.textContent = 'Usuario o contraseña incorrectos'; return; }
-    if (USUARIOS[usuario] === 'bloqueado') { error.textContent = 'Este usuario está bloqueado'; return; }
-    localStorage.setItem('usuario', usuario);
-    // El token de la API se usa en las páginas de pedidos (Nivel 2).
+    if (!username || !password) { error.textContent = 'Username and password are required'; return; }
+    if (!(username in USERS) || password !== 'secret123') { error.textContent = 'Invalid username or password'; return; }
+    if (USERS[username] === 'locked') { error.textContent = 'This user is locked'; return; }
+    localStorage.setItem('username', username);
+    // The API token is used by the orders pages (Level 2).
     fetch('/api/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ usuario, contrasena }),
+      body: JSON.stringify({ username, password }),
     })
       .then((r) => r.json())
-      .then((datos) => {
-        localStorage.setItem('token', datos.token);
-        const ir = () => (location.href = '/productos.html');
-        USUARIOS[usuario] === 'lento' ? setTimeout(ir, 1500) : ir();
+      .then((data) => {
+        localStorage.setItem('token', data.token);
+        const go = () => (location.href = '/products.html');
+        USERS[username] === 'slow' ? setTimeout(go, 1500) : go();
       });
   });
 </script>
