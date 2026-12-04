@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>QA Store | Products</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<main>
+  <h1>Products</h1>
+  <label>Search products <input type="search" id="search"></label>
+  <label>Category
+    <select id="category">
+      <option value="">All</option>
+      <option value="accessories">Accessories</option>
+      <option value="electronics">Electronics</option>
+      <option value="home">Home</option>
+      <option value="stationery">Stationery</option>
+    </select>
+  </label>
+  <p id="loading">Loading products...</p>
+  <ul class="products" aria-label="Product list"></ul>
+  <p id="no-results" hidden>No matching products</p>
+</main>
+<script src="/app.js"></script>
+<script>
+  Store.requireSession();
+  header();
+  const list = document.querySelector('.products');
+  let products = [];
+  function render() {
+    const text = document.getElementById('search').value.toLowerCase();
+    const cat = document.getElementById('category').value;
+    const visible = products.filter((p) => p.name.toLowerCase().includes(text) && (!cat || p.category === cat));
+    list.innerHTML = '';
+    for (const p of visible) {
+      const li = document.createElement('li');
+      li.innerHTML = `<article data-testid="product-${p.id}">
+        <h2>${p.name}</h2>
+        <p class="price">${Store.price(p.price)}</p>
+        <button type="button">Add to cart</button></article>`;
+      li.querySelector('button').addEventListener('click', (e) => {
+        Store.add(p);
+        e.target.textContent = 'Added';
+      });
+      list.append(li);
+    }
+    document.getElementById('no-results').hidden = visible.length > 0;
+  }
+  document.getElementById('search').addEventListener('input', render);
+  document.getElementById('category').addEventListener('change', render);
+  fetch('/api/products')
+    .then((r) => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then((data) => {
+      products = data;
+      document.getElementById('loading').remove();
+      render();
+    })
+    .catch(() => {
+      const loading = document.getElementById('loading');
+      loading.textContent = 'We could not load the products. Try again later.';
+      loading.setAttribute('role', 'alert');
+      loading.id = 'load-error';
+    });
+</script>
+</body>
+</html>

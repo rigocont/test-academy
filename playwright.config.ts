@@ -1,51 +1,51 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PUERTO = Number(process.env.PUERTO ?? 3000);
+const PORT = Number(process.env.PORT ?? 3000);
 
 export default defineConfig({
-  // Los alumnos trabajan en ejercicio.spec.ts, lab.spec.ts y en su carpeta proyecto-final/.
-  // Las soluciones (solucion.ts, solucion.spec.ts y archivos *.solucion.ts) solo se usan
-  // con `npm run verificar-soluciones`.
-  testMatch: ['**/ejercicio.spec.ts', '**/lab.spec.ts', '**/proyecto-final/*.spec.ts'],
+  // Learners work in exercise.spec.ts, lab.spec.ts and in their final-project/ folder.
+  // The solutions (solution.ts, solution.spec.ts and *.solution.ts files) are only used
+  // with `npm run verify-solutions`.
+  testMatch: ['**/exercise.spec.ts', '**/lab.spec.ts', '**/final-project/*.spec.ts'],
   fullyParallel: true,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: `http://localhost:${PUERTO}`,
+    baseURL: `http://localhost:${PORT}`,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
   projects: [
     {
-      name: 'nivel-0',
-      testDir: './niveles/nivel-0',
+      name: 'level-0',
+      testDir: './levels/level-0',
     },
     {
-      name: 'nivel-1',
-      testDir: './niveles/nivel-1',
+      name: 'level-1',
+      testDir: './levels/level-1',
       use: { ...devices['Desktop Chrome'] },
     },
     {
-      name: 'nivel-2',
-      testDir: './niveles/nivel-2',
+      name: 'level-2',
+      testDir: './levels/level-2',
       use: { ...devices['Desktop Chrome'] },
     },
     {
-      // Inicia sesión una vez y guarda el estado en playwright/.auth/ (ver M3.2).
-      name: 'nivel-3-setup',
-      testDir: './niveles/nivel-3',
+      // Logs in once and saves the state in playwright/.auth/ (see M3.2).
+      name: 'level-3-setup',
+      testDir: './levels/level-3',
       testMatch: '**/*.setup.ts',
     },
     {
-      name: 'nivel-3',
-      testDir: './niveles/nivel-3',
-      dependencies: ['nivel-3-setup'],
+      name: 'level-3',
+      testDir: './levels/level-3',
+      dependencies: ['level-3-setup'],
       use: { ...devices['Desktop Chrome'] },
     },
   ],
   webServer: {
     command: 'node app/server.mjs',
-    url: `http://localhost:${PUERTO}/salud`,
+    url: `http://localhost:${PORT}/health`,
     reuseExistingServer: !process.env.CI,
-    env: { PUERTO: String(PUERTO) },
+    env: { PORT: String(PORT) },
   },
 });

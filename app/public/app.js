@@ -1,41 +1,41 @@
-// Funciones compartidas por las páginas de la tienda.
-const Tienda = {
-  usuario() { return localStorage.getItem('usuario'); },
+// Functions shared by the store pages.
+const Store = {
+  user() { return localStorage.getItem('username'); },
   token() { return localStorage.getItem('token'); },
-  exigirSesion() { if (!this.usuario()) location.href = '/'; },
-  carrito() { return JSON.parse(localStorage.getItem('carrito') ?? '[]'); },
-  guardarCarrito(items) { localStorage.setItem('carrito', JSON.stringify(items)); this.pintarContador(); },
-  agregar(producto) {
-    const items = this.carrito();
-    const existente = items.find((i) => i.id === producto.id);
-    if (existente) existente.cantidad += 1; else items.push({ ...producto, cantidad: 1 });
-    this.guardarCarrito(items);
+  requireSession() { if (!this.user()) location.href = '/'; },
+  cart() { return JSON.parse(localStorage.getItem('cart') ?? '[]'); },
+  saveCart(items) { localStorage.setItem('cart', JSON.stringify(items)); this.renderCount(); },
+  add(product) {
+    const items = this.cart();
+    const existing = items.find((i) => i.id === product.id);
+    if (existing) existing.quantity += 1; else items.push({ ...product, quantity: 1 });
+    this.saveCart(items);
   },
-  quitar(id) { this.guardarCarrito(this.carrito().filter((i) => i.id !== id)); },
-  cantidadTotal() { return this.carrito().reduce((s, i) => s + i.cantidad, 0); },
-  total() { return this.carrito().reduce((s, i) => s + i.precio * i.cantidad, 0); },
-  precio(n) { return '$' + n.toLocaleString('es-MX') + ' MXN'; },
-  pintarContador() {
-    const c = document.querySelector('[data-testid="contador-carrito"]');
-    if (c) c.textContent = String(this.cantidadTotal());
+  remove(id) { this.saveCart(this.cart().filter((i) => i.id !== id)); },
+  totalQuantity() { return this.cart().reduce((s, i) => s + i.quantity, 0); },
+  total() { return this.cart().reduce((s, i) => s + i.price * i.quantity, 0); },
+  price(n) { return '$' + n.toLocaleString('en-US') + ' MXN'; },
+  renderCount() {
+    const c = document.querySelector('[data-testid="cart-count"]');
+    if (c) c.textContent = String(this.totalQuantity());
   },
-  cerrarSesion() { localStorage.clear(); location.href = '/'; },
+  logOut() { localStorage.clear(); location.href = '/'; },
 };
 
-function encabezado() {
+function header() {
   const h = document.createElement('header');
   h.innerHTML = `
-    <strong>Tienda QA</strong>
-    <nav aria-label="Principal">
-      <a href="/productos.html">Productos</a>
-      <a href="/pedidos.html">Pedidos</a>
-      <a href="/reportes.html">Reportes</a>
-      <a href="/herramientas.html">Herramientas</a>
-      <a href="/carrito.html">Carrito <span class="contador" data-testid="contador-carrito">0</span></a>
-      <span data-testid="usuario-actual">${Tienda.usuario() ?? ''}</span>
-      <button class="secundario" type="button" id="cerrar-sesion">Cerrar sesión</button>
+    <strong>QA Store</strong>
+    <nav aria-label="Main">
+      <a href="/products.html">Products</a>
+      <a href="/orders.html">Orders</a>
+      <a href="/reports.html">Reports</a>
+      <a href="/tools.html">Tools</a>
+      <a href="/cart.html">Cart <span class="counter" data-testid="cart-count">0</span></a>
+      <span data-testid="current-user">${Store.user() ?? ''}</span>
+      <button class="secondary" type="button" id="log-out">Log out</button>
     </nav>`;
   document.body.prepend(h);
-  h.querySelector('#cerrar-sesion').addEventListener('click', () => Tienda.cerrarSesion());
-  Tienda.pintarContador();
+  h.querySelector('#log-out').addEventListener('click', () => Store.logOut());
+  Store.renderCount();
 }

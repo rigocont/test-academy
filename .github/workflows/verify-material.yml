@@ -1,0 +1,25 @@
+# Checks that the academy material still works:
+# the code compiles and every reference solution passes its tests.
+name: Verify material
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run typecheck
+      - run: npm run verify-solutions
+        env:
+          CI: 'true'
