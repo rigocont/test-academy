@@ -4,26 +4,31 @@
 <meta charset="utf-8">
 <title>Test Automation Academy · Executive presentation</title>
 <!-- Source of academy-executive-presentation.pdf. Generated with: npm run pdfs -- executive -->
+<!-- AQUA visual identity: tokens and fonts in assets/brand/ (see assets/brand/README.md) -->
+<link rel="stylesheet" href="../assets/brand/brand.css">
 <style>
 @page { size: 1280px 720px; margin: 0; }
 :root {
-  --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --bg: #f8fafc;
-  --blue: #1d4ed8; --green: #0f766e; --purple: #7c3aed; --orange: #c2410c; --red: #be123c;
+  --ink: var(--aqua-ink); --title: var(--aqua-navy); --muted: var(--aqua-muted); --line: var(--aqua-line); --bg: var(--aqua-panel);
+  /* level colors: 0 teal, 1 blue, 2 cyan, 3 orange, 4 wine */
+  --blue: var(--aqua-blue); --green: var(--aqua-teal); --purple: var(--aqua-cyan); --orange: var(--aqua-orange); --red: var(--aqua-wine);
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: #fff; }
-body { font-family: Inter, 'Liberation Sans', Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: var(--aqua-font); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; break-after: page; padding: 56px 72px; display: flex; flex-direction: column; }
-.slide::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 10px; background: linear-gradient(90deg, var(--green), var(--blue), var(--purple), var(--orange), var(--red)); }
-.label { font-size: 15px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
-h2 { font-size: 40px; line-height: 1.15; margin: 0 0 26px; }
+.slide::after { content: ''; position: absolute; top: 26px; right: 34px; width: 26px; height: 24px; background: url('../assets/brand/spade.svg') no-repeat center / contain; }
+.label { font-size: 15px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
+h2 { font-size: 40px; line-height: 1.15; margin: 0 0 26px; font-weight: 400; color: var(--title); }
+h3 { font-weight: 500; color: var(--title); }
 p { margin: 0 0 14px; }
 .lead { font-size: 24px; line-height: 1.45; color: var(--muted); max-width: 1050px; }
-.footer { position: absolute; left: 72px; right: 72px; bottom: 22px; display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
-.cover { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%); color: #fff; justify-content: center; }
-.cover::before { height: 12px; }
-.cover h1 { font-family: 'Inter Display', Inter, sans-serif; font-size: 76px; line-height: 1.04; margin: 0 0 22px; max-width: 1000px; }
-.cover .sub { font-size: 26px; opacity: .85; max-width: 900px; }
+.footer { position: absolute; left: 72px; right: 72px; bottom: 18px; display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.footer span:first-child::before { content: 'Testing Practice · '; }
+.cover { background: linear-gradient(90deg, rgba(18,26,56,.92) 0%, rgba(18,26,56,.7) 45%, rgba(0,88,171,.25) 100%), url('../assets/brand/cover.jpg') center / cover; color: #fff; justify-content: center; }
+.cover::after { background-image: url('../assets/brand/spade-white.svg'); }
+.cover h1 { font-size: 76px; font-weight: 400; line-height: 1.04; margin: 0 0 22px; max-width: 1000px; color: #fff; }
+.cover .sub { font-size: 26px; font-weight: 300; opacity: .9; max-width: 900px; }
 .cover .audience { position: absolute; bottom: 48px; left: 72px; font-size: 18px; opacity: .7; }
 .cols { display: grid; gap: 22px; }
 .c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: repeat(3, 1fr); } .c4 { grid-template-columns: repeat(4, 1fr); } .c5 { grid-template-columns: repeat(5, 1fr); }
@@ -31,7 +36,7 @@ p { margin: 0 0 14px; }
 .card h3 { margin: 0 0 10px; font-size: 23px; }
 .card p, .card li { font-size: 19px; line-height: 1.45; color: var(--muted); }
 .card ul { margin: 0; padding-left: 1.1em; }
-.figure { font-size: 50px; font-weight: 800; line-height: 1; margin-bottom: 8px; }
+.figure { font-size: 50px; font-weight: 400; color: var(--blue); line-height: 1; margin-bottom: 8px; }
 .level { border-top: 8px solid var(--c); }
 .level .num { font-size: 15px; font-weight: 700; color: var(--c); text-transform: uppercase; letter-spacing: .05em; }
 .level h3 { font-size: 24px; margin: 4px 0 10px; }
@@ -39,7 +44,7 @@ p { margin: 0 0 14px; }
 .level .fact b { color: var(--ink); }
 .level .role { margin-top: 12px; font-weight: 700; color: var(--c); font-size: 17px; }
 table { border-collapse: collapse; width: 100%; font-size: 20px; }
-th { text-align: left; background: #eef2ff; padding: 12px 14px; font-size: 17px; }
+th { text-align: left; background: var(--bg); color: var(--title); font-weight: 500; padding: 12px 14px; font-size: 17px; }
 td { padding: 13px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
 td b { color: var(--ink); }
 .note { font-size: 16px; color: var(--muted); margin-top: auto; }
@@ -60,13 +65,13 @@ td b { color: var(--ink); }
 .check li { list-style: none; position: relative; padding-left: 30px; margin-bottom: 16px; font-size: 21px; color: var(--ink); }
 .check li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 800; }
 .check { padding: 0; margin: 0; }
-.ask { background: #eff6ff; border: 2px solid var(--blue); border-radius: 16px; padding: 22px 26px; }
+.ask { background: var(--bg); border: 2px solid var(--blue); border-radius: 16px; padding: 22px 26px; }
 .ask h3 { margin: 0 0 10px; color: var(--blue); font-size: 22px; }
 .ask ol { margin: 0; padding-left: 1.3em; font-size: 19px; line-height: 1.5; }
 .org { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 18px; }
 .org .box { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--bg); }
 .org .box h3 { margin: 0 0 4px; font-size: 20px; }
-.org .box .who { font-weight: 700; color: var(--accent, #1d4ed8); font-size: 17px; }
+.org .box .who { font-weight: 700; color: var(--blue); font-size: 17px; }
 .org .box p { margin: 6px 0 0; font-size: 15px; color: var(--muted); line-height: 1.4; }
 </style>
 </head>
@@ -74,7 +79,7 @@ td b { color: var(--ink); }
 
 <!-- 1. Cover -->
 <section class="slide cover">
-  <div class="label" style="color:#93c5fd">Testing Automation Center of Excellence</div>
+  <div class="label" style="color:var(--aqua-cyan)">Testing Automation Center of Excellence</div>
   <h1>Test Automation Academy</h1>
   <div class="sub">A plan to train QA engineers in automation, from zero to expert, aligned with the TCoE goals.</div>
   <div class="audience">Presentation for managers and account heads</div>
@@ -204,7 +209,7 @@ td b { color: var(--ink); }
   <div class="gantt">
     <div></div>
     <div class="month">M1</div><div class="month">M2</div><div class="month">M3</div><div class="month">M4</div><div class="month">M5</div><div class="month">M6</div><div class="month">M7</div><div class="month">M8</div><div class="month">M9</div><div class="month">M10</div><div class="month">M11</div><div class="month">M12</div>
-    <div class="row">Preparation</div><div class="bar" style="grid-column:2 / span 1;background:#64748b">Kick-off</div>
+    <div class="row">Preparation</div><div class="bar" style="grid-column:2 / span 1;background:var(--aqua-navy)">Kick-off</div>
     <div class="row">Level 0 · Foundations</div><div class="bar" style="grid-column:3 / span 4;background:var(--green)">Cohort 1 · 14 weeks</div><div class="bar" style="grid-column:9 / span 4;background:var(--green);opacity:.75">Cohort 2</div>
     <div class="row">Level 1 · Beginner</div><div class="bar" style="grid-column:3 / span 4;background:var(--blue)">Cohort 1 · 15 weeks</div><div class="bar" style="grid-column:7 / span 4;background:var(--blue);opacity:.75">L0 graduates and cohort 2</div>
     <div class="row">Level 2 · Intermediate</div><div class="bar" style="grid-column:3 / span 8;background:var(--purple)">Cohort 1 · 34 weeks (blocks 2A and 2B)</div><div class="bar" style="grid-column:11 / span 3;background:var(--purple);opacity:.75">L1 graduates</div>
@@ -370,7 +375,7 @@ td b { color: var(--ink); }
 
 <!-- 14. Next steps -->
 <section class="slide cover">
-  <div class="label" style="color:#93c5fd">Next steps</div>
+  <div class="label" style="color:var(--aqua-cyan)">Next steps</div>
   <h1 style="font-size:60px">Approval, placement exam and first cohorts</h1>
   <div class="sub">Week 1: approval · Weeks 2 to 4: placement exam and instructors · Month 2: cohorts start.</div>
   <div class="audience">Test Automation Academy · TCoE</div>

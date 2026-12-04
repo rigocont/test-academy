@@ -1,3 +1,5 @@
+![Testing Practice · Test Automation Academy](../assets/brand/banner.jpg)
+
 # Tool tracks
 
 The academy is **tool agnostic**: the curriculum, the levels, the exit criteria and the hours are

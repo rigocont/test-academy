@@ -1,3 +1,5 @@
+![Testing Practice · Test Automation Academy](../../assets/brand/banner.jpg)
+
 # Level 4. Expert
 
 Material for the [Level 4 curriculum](../../docs/curriculum/level-4-expert.md). It is a **6-month

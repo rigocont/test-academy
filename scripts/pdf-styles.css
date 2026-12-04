@@ -1,23 +1,27 @@
-/* Styles for the presentation material (scripts/generate-pdfs.mjs). 1280 × 720 slides. */
+/* Styles for the presentation material (scripts/generate-pdfs.mjs). 1280 × 720 slides.
+   AQUA visual identity: the tokens and fonts come from assets/brand/brand.css, which generate-pdfs.mjs
+   puts before this file. Relative URLs (fonts, cover.jpg, spade.svg) resolve against assets/brand/. */
 @page { size: 1280px 720px; margin: 0; }
 @page notes { size: 1280px 720px; margin: 56px 88px 64px; }
 
 :root {
-  --ink: #0f172a;
-  --muted: #475569;
-  --line: #e2e8f0;
-  --code-bg: #0f172a;
-  --code-text: #e2e8f0;
+  --ink: var(--aqua-ink);
+  --title: var(--aqua-navy);
+  --muted: var(--aqua-muted);
+  --line: var(--aqua-line);
+  --panel: var(--aqua-panel);
+  --code-bg: var(--aqua-navy);
+  --code-text: #e8eef6;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: #fff; }
 body {
-  font-family: Inter, 'Liberation Sans', Arial, sans-serif;
+  font-family: var(--aqua-font);
   color: var(--ink);
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
-code, pre { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; }
+code, pre { font-family: var(--aqua-mono); }
 
 /* ---------- slides ---------- */
 .slide {
@@ -28,20 +32,29 @@ code, pre { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; }
   break-after: page;
   display: flex;
   flex-direction: column;
-  padding: 48px 72px 56px;
-  border-top: 10px solid var(--accent);
+  padding: 44px 72px 56px;
+}
+/* The small spade at the top right, as in the AQUA deck */
+.slide::after {
+  content: '';
+  position: absolute;
+  top: 26px;
+  right: 34px;
+  width: 26px;
+  height: 24px;
+  background: url('spade.svg') no-repeat center / contain;
 }
 .slide header { margin-bottom: 20px; }
 .label {
   display: inline-block;
   font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--accent);
   margin-bottom: 6px;
 }
-.slide h2 { font-size: 38px; line-height: 1.15; margin: 0; font-weight: 700; }
+.slide h2 { font-size: 40px; line-height: 1.15; margin: 0; font-weight: 400; color: var(--title); }
 .content { flex: 1; min-height: 0; overflow: hidden; font-size: 23px; line-height: 1.45; }
 .content > :first-child { margin-top: 0; }
 .content p { margin: 0 0 14px; }
@@ -50,7 +63,7 @@ code, pre { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; }
 .content li::marker { color: var(--accent); font-weight: 700; }
 .content strong { color: var(--ink); }
 .content h3 { font-size: 1.1em; margin: 0 0 10px; color: var(--accent); }
-.content :not(pre) > code { background: #f1f5f9; border-radius: 5px; padding: 1px 6px; font-size: 0.88em; }
+.content :not(pre) > code { background: var(--panel); border-radius: 5px; padding: 1px 6px; font-size: 0.88em; }
 .content pre {
   background: var(--code-bg);
   color: var(--code-text);
@@ -63,36 +76,59 @@ code, pre { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; }
   word-break: break-word;
 }
 .content table { border-collapse: collapse; width: 100%; font-size: 0.82em; margin-bottom: 16px; }
-.content th { text-align: left; background: color-mix(in srgb, var(--accent) 12%, white); color: var(--ink); }
+.content th { text-align: left; background: var(--panel); color: var(--title); font-weight: 500; }
 .content th, .content td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.content blockquote { margin: 0 0 14px; padding: 10px 18px; border-left: 5px solid var(--accent); background: #f8fafc; }
+.content blockquote { margin: 0 0 14px; padding: 10px 18px; border-left: 5px solid var(--aqua-cyan); background: var(--panel); }
 .content a { color: var(--accent); text-decoration: none; }
 .slide footer {
   position: absolute;
   left: 72px;
   right: 72px;
-  bottom: 20px;
+  bottom: 18px;
   display: flex;
   justify-content: space-between;
-  font-size: 14px;
+  font-size: 12px;
   color: var(--muted);
 }
+.slide footer .module-footer::before { content: 'Testing Practice · Test Automation Academy  |  '; }
 
 /* cover and closing */
-.cover, .closing {
+.cover {
   justify-content: center;
-  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #0f172a));
+  background:
+    linear-gradient(90deg, rgba(18, 26, 56, 0.92) 0%, rgba(18, 26, 56, 0.7) 45%, rgba(0, 88, 171, 0.25) 100%),
+    url('cover.jpg') center / cover;
   color: #fff;
-  border-top: 0;
 }
-.cover-level { font-size: 22px; font-weight: 600; opacity: 0.85; letter-spacing: 0.04em; }
-.cover-code { font-size: 30px; font-weight: 700; margin-top: 28px; opacity: 0.9; }
-.cover h1 { font-family: 'Inter Display', Inter, sans-serif; font-size: 72px; line-height: 1.05; margin: 8px 0 24px; max-width: 1000px; }
-.cover-hours { font-size: 24px; opacity: 0.9; }
-.cover-footer { position: absolute; bottom: 44px; left: 72px; font-size: 18px; opacity: 0.75; }
-.closing h1 { font-size: 80px; margin: 0 0 16px; }
-.closing p { font-size: 24px; opacity: 0.9; }
-.closing code { background: rgba(255, 255, 255, 0.15); padding: 2px 10px; border-radius: 6px; }
+.cover::after, .closing::after { background-image: url('spade-white.svg'); }
+.cover-level {
+  align-self: flex-start;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.cover-code { font-size: 28px; font-weight: 300; margin-top: 30px; opacity: 0.9; }
+.cover h1 { font-size: 72px; font-weight: 400; line-height: 1.05; margin: 6px 0 22px; max-width: 1000px; }
+.cover-hours { font-size: 22px; font-weight: 300; opacity: 0.9; }
+.cover-footer { position: absolute; bottom: 40px; left: 72px; font-size: 16px; opacity: 0.8; }
+.closing {
+  justify-content: center;
+  background: var(--aqua-navy);
+  color: #fff;
+}
+.closing::before, .closing h1::before {
+  content: '';
+  position: absolute;
+  height: 14px;
+}
+.closing::before { left: 0; top: 150px; width: 300px; background: var(--aqua-cyan); }
+.closing h1 { position: relative; font-size: 80px; font-weight: 400; margin: 0 0 18px; }
+.closing h1::before { left: -72px; right: -72px; bottom: -34px; height: 10px; background: linear-gradient(90deg, transparent 35%, var(--aqua-blue) 35%); }
+.closing p { font-size: 24px; font-weight: 300; opacity: 0.9; margin-top: 40px; }
+.closing code { background: rgba(255, 255, 255, 0.12); padding: 2px 10px; border-radius: 6px; }
 
 /* objective */
 .objective .statement { font-size: 1.4em; line-height: 1.4; max-width: 1050px; }
@@ -123,15 +159,15 @@ code, pre { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; }
 .agenda .minutes { font-weight: 700; color: var(--accent); }
 
 /* practice and questions */
-.practice { background: #f8fafc; }
+.practice { background: var(--panel); }
 .questions .content ol { font-size: 1.05em; }
 .questions .content li { margin-bottom: 16px; }
 .columns { columns: 2; column-gap: 48px; }
 
 /* ---------- presenter notes (running-text pages) ---------- */
 .notes { page: notes; font-size: 17px; line-height: 1.55; color: var(--ink); }
-.notes-title { border-bottom: 4px solid var(--accent); padding-bottom: 14px; margin-bottom: 20px; }
-.notes-title h1 { font-size: 34px; margin: 0; }
+.notes-title { border-bottom: 4px solid var(--aqua-blue); padding-bottom: 14px; margin-bottom: 20px; }
+.notes-title h1 { font-size: 34px; margin: 0; font-weight: 400; color: var(--title); }
 .notes-title p { margin: 4px 0 0; color: var(--muted); }
 .notes h2 { font-size: 24px; color: var(--accent); margin: 26px 0 10px; break-after: avoid; }
 .notes h3 { font-size: 19px; margin: 18px 0 6px; break-after: avoid; }
@@ -140,6 +176,6 @@ code, pre { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; }
 .notes li { margin-bottom: 5px; }
 .notes table { border-collapse: collapse; width: 100%; margin: 0 0 14px; font-size: 15px; break-inside: avoid; }
 .notes th, .notes td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
-.notes th { background: #f1f5f9; }
-.notes pre { background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; font-size: 13px; white-space: pre-wrap; }
-.notes :not(pre) > code { background: #f1f5f9; border-radius: 4px; padding: 1px 5px; font-size: 0.9em; }
+.notes th { background: var(--panel); color: var(--title); font-weight: 500; }
+.notes pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; font-size: 13px; white-space: pre-wrap; }
+.notes :not(pre) > code { background: var(--panel); border-radius: 4px; padding: 1px 5px; font-size: 0.9em; }

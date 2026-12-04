@@ -11,7 +11,8 @@
 // The PDFs are written to presenter-material/. Requires Playwright's Chromium
 // (npx playwright install chromium).
 
-import { readFileSync, readdirSync, existsSync, mkdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve, basename } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from '@playwright/test';
@@ -22,11 +23,12 @@ const output = join(root, 'presenter-material');
 const filters = process.argv.slice(2);
 
 const LEVELS = {
-  'level-0': { name: 'Level 0 · Foundations', color: '#0f766e' },
-  'level-1': { name: 'Level 1 · Beginner', color: '#1d4ed8' },
-  'level-2': { name: 'Level 2 · Intermediate', color: '#7c3aed' },
-  'level-3': { name: 'Level 3 · Advanced', color: '#c2410c' },
-  'level-4': { name: 'Level 4 · Expert', color: '#be123c' },
+  // Level colors from the AQUA palette (assets/brand/README.md)
+  'level-0': { name: 'Level 0 · Foundations', color: '#00828E' },
+  'level-1': { name: 'Level 1 · Beginner', color: '#0058AB' },
+  'level-2': { name: 'Level 2 · Intermediate', color: '#1DB8F2' },
+  'level-3': { name: 'Level 3 · Advanced', color: '#BE4D00' },
+  'level-4': { name: 'Level 4 · Expert', color: '#8F3237' },
 };
 
 const escapeHtml = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -161,7 +163,7 @@ function buildClass(guidePath, level) {
     <div class="cover-code">${escapeHtml(code)}</div>
     <h1>${escapeHtml(name)}</h1>
     ${hours ? `<div class="cover-hours">${escapeHtml(hours)} in total</div>` : ''}
-    <div class="cover-footer">Test Automation Academy · Presentation material</div>
+    <div class="cover-footer">Testing Practice · Test Automation Academy · Presentation material</div>
   </section>`);
 
   const isWorkshop = level === 'level-4';
@@ -240,10 +242,13 @@ function buildClass(guidePath, level) {
 
 // ---------------------------------------------------------------- render
 
-const STYLES = readFileSync(join(root, 'scripts', 'pdf-styles.css'), 'utf8');
+const BRAND_DIR = join(root, 'assets', 'brand');
+const STYLES = readFileSync(join(BRAND_DIR, 'brand.css'), 'utf8') + readFileSync(join(root, 'scripts', 'pdf-styles.css'), 'utf8');
 
 function document_({ body, footer, color }) {
+  // <base> makes the fonts and images of assets/brand/ load from the temporary HTML file.
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+  <base href="${pathToFileURL(BRAND_DIR + '/').href}">
   <style>:root{--accent:${color}}${STYLES}</style></head>
   <body data-footer="${escapeHtml(footer)}">${body}</body></html>`;
 }
@@ -268,8 +273,13 @@ function fitSlides() {
 
 async function print(browser, { file, content, url }) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-  if (url) await page.goto(url);
-  else await page.setContent(content, { waitUntil: 'load' });
+  if (!url) {
+    // Written to a file (not setContent) so the browser may load the local fonts and images.
+    const tmp = join(tmpdir(), `academy-pdf-${process.pid}.html`);
+    writeFileSync(tmp, content);
+    url = pathToFileURL(tmp).href;
+  }
+  await page.goto(url, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate(fitSlides);
   mkdirSync(join(file, '..'), { recursive: true });

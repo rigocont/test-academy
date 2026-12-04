@@ -1,3 +1,5 @@
+![Testing Practice · Test Automation Academy](../assets/brand/banner.jpg)
+
 # Selenium + Java track
 
 Exercises and labs of the academy with **Java 21, Selenium WebDriver 4, JUnit 5 and REST Assured**,

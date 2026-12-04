@@ -1,3 +1,5 @@
+![Testing Practice · Test Automation Academy](../assets/brand/banner.jpg)
+
 # Competency matrix per level
 
 This matrix is the basis of the whole academy. It takes the areas, skills and hours from the

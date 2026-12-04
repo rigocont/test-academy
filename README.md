@@ -1,3 +1,5 @@
+![Testing Practice · Test Automation Academy](assets/brand/banner.jpg)
+
 # Test Automation Academy
 
 A learning path for QA engineers who want to grow in automation, from zero
@@ -46,6 +48,7 @@ mvn test -Plevel0
 | `selenium-java/` | Selenium + Java track (Maven): Level 0 exercises and Level 1 labs; Levels 2–3 in progress |
 | `presenter-material/` | Presentation PDF per class (slides and presenter notes) and the executive presentation |
 | `app/` | Practice store: login, products, cart, checkout, orders, tools and a REST API with a token, no dependencies |
+| `assets/brand/` | Visual identity of the academy (AQUA): colors, Ubuntu font, cover image and banner |
 | `scripts/` | `verify-solutions.mjs` and `verify-java-solutions.mjs`: check that every solution passes; `generate-pdfs.mjs`: builds the PDFs |
 
 | Command | What it does |
