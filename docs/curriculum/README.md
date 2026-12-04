@@ -29,6 +29,9 @@ Each standard 6-hour week is split like this:
 | Self-paced lab | 4 h | Exercises from the repo with instructions and tests that check the solution. |
 | Review | 0.5 h | Pull request of the lab reviewed by the instructor or a peer. |
 
+People on the bench follow the same blocks at about 30 h/week (about 3 modules a week). See
+[Mixed schedule](../04-schedule.md) for the bench week, the timeline of each track and how to move between them.
+
 All learner work is delivered as a pull request. That way they practice Git from
 Level 0 and the instructor reviews code the way a real team does.
 
