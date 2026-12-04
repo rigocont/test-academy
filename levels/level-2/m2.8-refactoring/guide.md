@@ -42,6 +42,13 @@ the product order changes; can we use `productsPage.card('Thermal mug')`?"
 2. Refactor using the framework. The tests must keep passing.
 3. Review a classmate's PR with the table above.
 
+## Selenium + Java track
+
+**Lab:** `selenium-java/src/test/java/academy/level2/m2_8_refactoring/`.
+Run it with `mvn test -Dtest='academy/level2/m2_8_refactoring/**'` from `selenium-java/`.
+
+`RefactoringLabTest.java` passes, but it is full of smells: `Thread.sleep`, `nth-child` selectors, `assertEquals` on `getText()` (it checks only once), a browser built by hand in every test, and names like `test1`, `d`, `o`. Refactor it with `StoreExtension` and the Page Objects, without changing what it checks.
+
 ## Review questions
 
 1. Why do you not refactor a test that is failing?

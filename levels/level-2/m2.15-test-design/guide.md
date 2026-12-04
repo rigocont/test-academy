@@ -52,6 +52,16 @@ written only once.
 2. Solve the 3 pending tests in `lab.spec.ts` by generating one test per row of your table.
 3. Take a real user story from your team and deliver its list of tests with the technique used for each one.
 
+## Selenium + Java track
+
+**Lab:** `selenium-java/src/test/java/academy/level2/m2_15_test_design/`.
+Run it with `mvn test -Dtest='academy/level2/m2_15_test_design/**'` from `selenium-java/`.
+
+Solve `TestDesignLabTest.java`. Two JUnit 5 tools generate one test per case:
+
+- `@TestFactory` returns a list of `DynamicTest.dynamicTest("pending → paid", () -> ...)`, one per pair of the transition table.
+- `@ParameterizedTest` with `@EnumSource(Status.class)` runs the deletion rule once per status.
+
 ## Review questions (Manual QE B questions from the exam)
 
 1. How do you make sure the coverage of a feature is enough?

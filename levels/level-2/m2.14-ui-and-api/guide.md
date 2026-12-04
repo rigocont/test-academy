@@ -39,6 +39,13 @@ Level 3 uses `storageState` to save the session once and reuse it across the who
 Complete the `ordersPage` fixture in `framework/fixtures.ts`. Run `npx playwright test m2.14`
 and compare the time with `npx playwright test m2.4`.
 
+## Selenium + Java track
+
+**Lab:** `selenium-java/src/test/java/academy/level2/m2_14_ui_and_api/`, code in `selenium-java/src/test/java/academy/framework/Fixtures.java`.
+Run it with `mvn test -Dtest='academy/level2/m2_14_ui_and_api/**'` from `selenium-java/`.
+
+The tests in `UiAndApiLabTest.java` are already written. Complete `ordersPage` in `Fixtures.java`. Selenium has no `addInitScript`, and `localStorage` belongs to an origin. So open a light page of the store first (`/health`), set `username` and `token` with `JavascriptExecutor`, and then open the orders page.
+
 ## Review questions
 
 1. Which tests should sign in through the UI?

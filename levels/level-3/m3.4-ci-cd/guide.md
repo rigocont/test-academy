@@ -59,6 +59,15 @@ clear rules for when it blocks a merge.
 
 **Deliverable:** link to the PR with the pipeline green and the HTML report published as an artifact.
 
+## Selenium + Java track
+
+The template is in [`selenium-java/ci/ci-template.yml`](../../../selenium-java/ci/ci-template.yml).
+
+- `actions/setup-java` caches Maven.
+- Maven has no `--shard`, so each shard of the matrix is a set of test patterns (`-Dtests.include=...`).
+- `-Dsurefire.rerunFailingTestsCount=2` retries failures and reports them as flakes.
+- The JUnit XML reports are published on the PR, and a quality gate counts `<flakyFailure>`.
+
 ## Review questions
 
 1. Why does the report job use `needs` and `!cancelled()` instead of only `needs`?

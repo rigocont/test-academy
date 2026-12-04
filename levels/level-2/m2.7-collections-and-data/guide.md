@@ -42,6 +42,16 @@ runs. For more variety you can use a library like `@faker-js/faker`.
 
 Complete `exercise.ts` and run `npx playwright test m2.7`. Your `readCsv` is reused in M2.13.
 
+## Selenium + Java track
+
+**Lab:** `selenium-java/src/test/java/academy/level2/m2_7_collections_and_data/`, code in `selenium-java/src/main/java/academy/level2/m2_7_collections_and_data/Exercise.java`.
+Run it with `mvn test -Dtest='academy/level2/m2_7_collections_and_data/**'` from `selenium-java/`.
+
+Complete the five methods of `Exercise.java`. They read the CSV in `src/test/resources/data/products.csv`.
+
+- Use `LinkedHashMap` and `LinkedHashSet` when the order matters, and `TreeSet` when it must be sorted.
+- `Collectors.groupingBy(ProductRow::category, LinkedHashMap::new, Collectors.toList())` groups in one line.
+
 ## Review questions
 
 1. When is it better to keep test data in a file and not in the code?

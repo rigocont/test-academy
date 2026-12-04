@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Report: processing, or ready with its result",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "status": { "enum": ["processing"] }
+      },
+      "required": ["id", "status"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "status": { "enum": ["ready"] },
+        "result": {
+          "type": "object",
+          "properties": {
+            "orders": { "type": "integer", "minimum": 0 },
+            "total": { "type": "number", "minimum": 0 }
+          },
+          "required": ["orders", "total"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["id", "status", "result"],
+      "additionalProperties": false
+    }
+  ]
+}

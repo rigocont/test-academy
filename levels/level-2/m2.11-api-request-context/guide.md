@@ -37,6 +37,13 @@ expect(order).toMatchObject({ status: 'pending', total: 498 });
 
 In `lab.spec.ts` create `api` in `beforeAll` and solve the 5 tests.
 
+## Selenium + Java track
+
+**Lab:** `selenium-java/src/test/java/academy/level2/m2_11_request_specification/`.
+Run it with `mvn test -Dtest='academy/level2/m2_11_request_specification/**'` from `selenium-java/`.
+
+The Java equivalent of `APIRequestContext` is a `RequestSpecification`. You build it once with `RequestSpecBuilder` (base URI, JSON, `Authorization` header) and every test starts from it: `given().spec(api)`. Solve `RequestSpecificationLabTest.java`.
+
 ## Review questions
 
 1. Why do you have to call `dispose()`?

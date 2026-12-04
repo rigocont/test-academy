@@ -9,8 +9,9 @@ design review than demos.
 
 > **Tracks.** The concepts of this level are the same for both [tool tracks](../../docs/02-tracks.md).
 > The labs below are in the **Playwright + TypeScript** track, under `playwright-ts/level-3/`.
-> The Selenium + Java version (WireMock for mocking, JSON Schema validation with REST Assured,
-> parallel runs with JUnit and Selenium Grid) is in progress.
+> The **Selenium + Java** version is in `selenium-java/` under `academy/level3/` (WireMock for mocking,
+> JSON Schema validation with REST Assured, Awaitility, parallel runs with JUnit 5) and its CI template is
+> `selenium-java/ci/ci-template.yml`. Each class guide has a "Selenium + Java track" section.
 
 The labs reuse the completed parts of the Level 2 framework (`getToken`, `uniqueCustomer`,
 `newOrder`) and the practice store, which in this level adds:

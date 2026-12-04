@@ -45,7 +45,7 @@ mvn test -Plevel0
 | `docs/` | Competency matrix, placement exam, tool tracks and curriculum per level |
 | `levels/` | The shared, tool-agnostic theory: class guides (with a section per track) and presenter notes for Levels 0–3, and the Level 4 workshops |
 | `playwright-ts/` | Playwright + TypeScript track: Level 0 exercises, Level 1–3 labs and the Level 2 framework |
-| `selenium-java/` | Selenium + Java track (Maven): Level 0 exercises and Level 1 labs; Levels 2–3 in progress |
+| `selenium-java/` | Selenium + Java track (Maven): Level 0 exercises, Level 1–3 labs and the Level 2 framework |
 | `presenter-material/` | Presentation PDF per class (slides and presenter notes) and the executive presentation |
 | `app/` | Practice store: login, products, cart, checkout, orders, tools and a REST API with a token, no dependencies |
 | `assets/brand/` | Visual identity of the academy (AQUA): colors, Ubuntu font, cover image and banner |
@@ -90,4 +90,4 @@ mvn test -Plevel0
 3. ✅ Pilot material for Level 0 and Level 1
 4. ✅ Material for Levels 2 to 4
 5. ✅ Tool agnostic: shared curriculum, Playwright + TypeScript track (Levels 0–3) and Selenium + Java track (Levels 0–1)
-6. ⏳ Selenium + Java labs for Levels 2 and 3
+6. ✅ Selenium + Java labs for Levels 2 and 3

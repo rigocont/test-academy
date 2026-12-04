@@ -48,6 +48,17 @@ await expect(cart.total).toHaveText('$99 MXN');
 2. Complete the 4 Page Objects marked with ✏️ M2.2 in the [level README](../README.md).
 3. Run `npx playwright test m2.2` until the 6 tests pass. Do not modify `lab.spec.ts`.
 
+## Selenium + Java track
+
+**Lab:** `selenium-java/src/test/java/academy/level2/m2_2_page_object_model/`, code in `selenium-java/src/test/java/academy/framework/pages/`.
+Run it with `mvn test -Dtest='academy/level2/m2_2_page_object_model/**'` from `selenium-java/`.
+
+The tests in `PageObjectLabTest.java` are already written. Complete `LoginPage`, `ProductsPage`, `CartPage` and `CheckoutPage` until they pass. `Header` and `BasePage` are complete examples.
+
+- Locators are methods that return `By`, not `WebElement`. The test waits on them: `wait.until(textToBe(cart.total(), "$597 MXN"))`. A `WebElement` found too early goes stale when the page redraws.
+- Actions wait for what they need, for example `add()` waits for the product card to be visible.
+- Plain Page Objects are recommended. `PageFactory` with `@FindBy` also exists, but it hides when the element is looked up.
+
 ## Review questions (Automation B question from the exam)
 
 1. What is the Page Object Model?

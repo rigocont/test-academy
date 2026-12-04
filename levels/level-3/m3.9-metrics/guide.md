@@ -48,6 +48,13 @@ export default class implements Reporter {
 3. **Deliverable:** a simple dashboard (spreadsheet or HTML) with 4 metrics of your real suite over
    2 weeks, and a 3-line conclusion.
 
+## Selenium + Java track
+
+**Lab:** `selenium-java/src/test/java/academy/level3/m3_9_metrics/`, code in `selenium-java/src/main/java/academy/level3/m3_9_metrics/MetricsReporter.java`.
+Run it with `mvn test -Dtest='academy/level3/m3_9_metrics/**'` from `selenium-java/`.
+
+Complete `MetricsReporter.java`. To use it for real, wrap it in a JUnit Platform `TestExecutionListener` (`executionFinished` receives each test and its result) and register it in `src/test/resources/META-INF/services/org.junit.platform.launcher.TestExecutionListener`. Retries come from Surefire (`-Dsurefire.rerunFailingTestsCount=2`).
+
 ## Review questions
 
 1. Why can `onTestEnd` arrive twice for the same test?

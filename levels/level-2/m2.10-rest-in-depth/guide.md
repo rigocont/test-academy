@@ -41,6 +41,17 @@ The full orders API is documented at the top of `app/orders.mjs`.
 Solve the 6 pending tests in `lab.spec.ts`. To practice with another API with
 authentication, use `restful-booker.herokuapp.com`.
 
+## Selenium + Java track
+
+**Lab:** `selenium-java/src/test/java/academy/level2/m2_10_rest_in_depth/`.
+Run it with `mvn test -Dtest='academy/level2/m2_10_rest_in_depth/**'` from `selenium-java/`.
+
+Solve `RestInDepthLabTest.java` with REST Assured.
+
+- `given().auth().oauth2(token)` sends `Authorization: Bearer <token>`.
+- `.extract().asString()` gets the body, so you can compare two responses.
+- `.contentType(containsString("application/json"))` checks a header.
+
 ## Review questions (REST API B questions from the exam)
 
 1. What does it mean for an HTTP method to be idempotent?
