@@ -1,4 +1,4 @@
-# Presenter notes: M1.1 First Playwright project
+# Presenter notes: M1.1 First automation project
 
 ## Before the class
 

@@ -50,6 +50,23 @@ Complete `exercise.ts` and run `npx playwright test m0.3` until the 6 tests pass
 **Extra challenge:** add a variable `browsers` to `exercise.ts` with the type `string[]`
 and the values `chromium`, `firefox` and `webkit`. What error does TypeScript give if you add a number?
 
+**Selenium + Java track:** complete `selenium-java/src/main/java/academy/level0/m0_3_variables/Exercise.java`
+and run `mvn test -Dtest='academy/level0/m0_3_variables/**'` until the 6 tests pass.
+
+## Selenium + Java track
+
+Java is also typed, but types are always written (or inferred with `var` inside methods):
+
+```java
+String testUser = "standard";       // const testUser = 'standard'
+int port = 3000;                    // const port: number = 3000
+boolean headlessMode = true;
+final int TIMEOUT_SECONDS = 30;     // final = it cannot change, like const
+String baseUrl = "http://localhost:" + port;   // or String.format("http://localhost:%d", port)
+```
+
+`int` and `double` are different types, and `String` is compared with `.equals()`, never with `==`.
+
 ## Review questions
 
 1. When would you use `let` instead of `const`?

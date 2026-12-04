@@ -4,6 +4,11 @@ Class material for the [Level 2 curriculum](../../docs/curriculum/level-2-interm
 In this level you build a real **automation framework** in `framework/` and use it
 in every lab. When you finish, you have a project you can take to your team.
 
+> **Tracks.** The concepts of this level are the same for both [tool tracks](../../docs/02-tracks.md).
+> The framework and labs below are in the **Playwright + TypeScript** track, under `playwright-ts/level-2/`
+> (so `framework/` is `playwright-ts/level-2/framework/`). The Selenium + Java version
+> (Page Objects with WebDriver, JUnit 5 extensions in place of fixtures, REST Assured clients) is in progress.
+
 ```text
 framework/
 ├── support.ts              unsolved() and constants

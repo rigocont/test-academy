@@ -47,6 +47,25 @@ The store has three slow spots on purpose: the products API (600 ms), the
 
 Solve the 4 tests in `lab.spec.ts`. The report test must pass with `--repeat-each=10`.
 
+**Selenium + Java track:** solve the 4 tests in `academy/level1/m1_5_waits/WaitsLabTest.java`.
+The report test must pass 10 times in a row.
+
+## Selenium + Java track
+
+Selenium does **not** auto-wait. You have three options, and only one is recommended:
+
+| Wait | Verdict |
+|---|---|
+| `Thread.sleep(1500)` | Never. Slow when the page is fast, flaky when it is slow |
+| Implicit wait (`driver.manage().timeouts().implicitlyWait(...)`) | Avoid. Applies to every `findElement` and mixes badly with explicit waits |
+| Explicit wait (`WebDriverWait`) | Yes. Waits for a specific condition, up to a limit |
+
+```java
+wait.until(ExpectedConditions.invisibilityOfElementLocated(By.id("loading")));
+wait.until(ExpectedConditions.textToBe(By.id("status"), "Report ready"));
+wait.until(d -> d.findElements(By.tagName("article")).size() == 6);   // your own condition
+```
+
 ## Review questions (Automation A question from the exam)
 
 1. How do you wait for an element to load before interacting with it?

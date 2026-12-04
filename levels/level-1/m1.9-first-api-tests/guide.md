@@ -49,6 +49,25 @@ In Level 2 you learn to isolate data so you can run in parallel.
 1. Solve the 6 pending tests in `lab.spec.ts`.
 2. Automate the 5 endpoints you documented in M0.9.
 
+**Selenium + Java track:** Selenium only drives browsers, so API tests use **REST Assured**.
+Solve the 6 pending tests in `academy/level1/m1_9_first_api_tests/ApiLabTest.java` and automate your 5 endpoints from M0.9.
+
+## Selenium + Java track
+
+```java
+given()
+    .contentType(ContentType.JSON)
+    .body(Map.of("name", "Rosa Díaz", "email", "rosa@example.com"))
+.when()
+    .post("/api/users")
+.then()
+    .statusCode(201)
+    .body("role", equalTo("qa"));
+```
+
+`given` is the Arrange, `when` the Act and `then` the Assert. `body("field", matcher)` reads the JSON
+with a path, and the matchers (`equalTo`, `hasSize`, `everyItem`) come from Hamcrest.
+
 ## Review questions (REST API A and B questions from the exam)
 
 1. What is a status code? Name a few.

@@ -2,7 +2,7 @@
   "name": "test-academy",
   "version": "1.0.0",
   "private": true,
-  "description": "Test automation academy with TypeScript and Playwright",
+  "description": "Tool-agnostic test automation academy with Playwright + TypeScript and Selenium + Java tracks",
   "type": "module",
   "scripts": {
     "app": "node app/server.mjs",
@@ -14,6 +14,7 @@
     "report": "playwright show-report",
     "typecheck": "tsc --noEmit",
     "verify-solutions": "node scripts/verify-solutions.mjs",
+    "verify-java": "node scripts/verify-java-solutions.mjs",
     "pdfs": "node scripts/generate-pdfs.mjs"
   },
   "devDependencies": {

@@ -8,7 +8,7 @@ Get your computer ready for the whole course and understand what each tool is fo
 
 | Time | Topic |
 |---|---|
-| 15 min | What we will build in the academy and why TypeScript + Playwright |
+| 15 min | What we will build in the academy and the two tool tracks (Playwright + TypeScript, Selenium + Java) |
 | 30 min | Guided installation: Node.js LTS, Git, VS Code |
 | 30 min | The terminal: moving between folders and running commands |
 | 15 min | Clone this repo, `npm install` and run the first tests |
@@ -61,6 +61,23 @@ node --version      # is Node installed?
 6. Create a file `hello.ts` with `console.log('Hello, QA')` and run it with `npx tsx hello.ts`.
 
 **Done when:** the tests run (even if they fail), the store opens and `hello.ts` prints the message.
+
+**Selenium + Java track:** also install JDK 21 (Temurin), Maven 3.9 and IntelliJ IDEA Community
+(or the Java extensions for VS Code). Then, in `selenium-java/`, run `mvn test -Plevel0`
+(again, almost every test fails at first). Write `Hello.java` with a `main` that prints
+`Hello, QA` and run it with `java Hello.java`.
+
+## Selenium + Java track
+
+| Piece | Playwright + TypeScript | Selenium + Java |
+|---|---|---|
+| Language runtime | Node.js 20+ | JDK 21 |
+| Dependencies | `npm install` (`package.json`) | Maven downloads them (`pom.xml`) |
+| Run the tests | `npm run test:level0` | `cd selenium-java && mvn test -Plevel0` |
+| Editor | VS Code | IntelliJ IDEA or VS Code with the Java extensions |
+| Browser | `npx playwright install chromium` | Chrome installed on the machine; Selenium Manager finds the driver |
+
+The practice store (`npm run app`) is the same for both tracks, so Node.js is needed in both.
 
 ## Review questions
 

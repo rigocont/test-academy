@@ -1,6 +1,6 @@
 # Level 2. Intermediate
 
-**For whom:** QA Jr who already writes basic tests with Playwright.
+**For whom:** QA Jr who already writes basic tests with Playwright or Selenium.
 **Goal:** design, maintain and debug tests independently, with organized and reusable code.
 **Guided hours:** 200 h in two blocks (~34 weeks at 6 h/week).
 **Role at the end:** QA Mid in automation.

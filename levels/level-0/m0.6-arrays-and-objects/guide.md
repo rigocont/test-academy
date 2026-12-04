@@ -44,6 +44,18 @@ Complete `exercise.ts` and run `npx playwright test m0.6`.
 **Extra challenge:** with the store running (`npm run app`), open `http://localhost:3000/api/products`
 in the browser. It is the same array as in the exercise, but in JSON.
 
+**Selenium + Java track:** complete `academy/level0/m0_6_arrays_and_objects/Exercise.java` and run `mvn test -Dtest='academy/level0/m0_6_arrays_and_objects/**'`.
+
+## Selenium + Java track
+
+| TypeScript | Java |
+|---|---|
+| `const products: Product[] = [...]` | `List<Product> products = List.of(...)` |
+| `{ id: 1, name: 'Mug' }` with an `interface` | `record Product(int id, String name, int price, String category)` |
+| `products.map(p => p.name)` | `products.stream().map(Product::name).toList()` |
+| `products.filter(p => p.price <= 500)` | `products.stream().filter(p -> p.price() <= 500).toList()` |
+| `products.find(...)` (may be `undefined`) | `products.stream().filter(...).findFirst()` returns an `Optional` |
+
 ## Review questions
 
 1. What does `find` return if it finds nothing? Why does it matter in a test?

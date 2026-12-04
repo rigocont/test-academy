@@ -3,6 +3,7 @@
 **For whom:** manual QA who does not program or has never used Git or a terminal.
 **Goal:** have the minimum programming and tools to start automating. It is not a development course.
 **Guided hours:** 80 h (~14 weeks at 6 h/week).
+**Language:** the one of the learner's [track](../02-tracks.md): TypeScript (Playwright track) or Java (Selenium track). The topics below use TypeScript as the example; in Java they map to `int`/`String`/`boolean`, methods, `List` and `record`, classes and `CompletableFuture`.
 **Prerequisite:** manual QA fundamentals (STLC, types of testing, test cases, defect reporting). If they do not have them, they take module M0.0 first.
 
 ## Modules

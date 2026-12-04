@@ -5,7 +5,9 @@ This matrix is the basis of the whole academy. It takes the areas, skills and ho
 Each skill appears in the level where it is first taught and considered
 mastered.
 
-- **Stack:** TypeScript + Playwright (UI and API).
+- **Tools:** tool agnostic. The skills are the same for every tool; there are two exercise tracks,
+  Playwright + TypeScript and Selenium + Java (see [Tool tracks](02-tracks.md)). The "In TypeScript / Playwright"
+  column gives the Playwright track as the example; the Java equivalents are in the tracks document.
 - **Format:** mixed. Short live sessions for concepts and demos, self-paced labs for practice.
 - **Placement:** the placement exam ([01-placement-exam.md](01-placement-exam.md)) decides which level each person starts in.
 
@@ -24,7 +26,7 @@ that takes the person **up to** that competency.
 
 > **Proposed interpretation.** The framework puts basic programming (variables, loops,
 > functions) inside *Automation Beginner*. In the academy we split it into **Level 0**
-> so that Level 1 is dedicated to Playwright from day one. If you prefer to merge them,
+> so that Level 1 is dedicated to test automation from day one. If you prefer to merge them,
 > Level 0 becomes an initial module of Level 1.
 
 ## 2. Areas
@@ -35,7 +37,7 @@ other three are taught as supporting modules within each level.
 | Area | Role in the academy |
 |---|---|
 | Automation (UI) | Main axis |
-| REST API Testing | Secondary axis, also with Playwright (`request`) |
+| REST API Testing | Secondary axis: Playwright `request` or REST Assured, depending on the track |
 | Git / Version control | Supporting module |
 | Manual testing / QE | Cross-cutting foundation (test design, strategy) |
 

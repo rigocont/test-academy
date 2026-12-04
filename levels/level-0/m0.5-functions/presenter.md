@@ -2,7 +2,7 @@
 
 ## Before the class
 
-- Have a real Level 1 test open (for example `levels/level-1/m1.2-anatomy-of-a-test/solution.spec.ts`) for the final demo.
+- Have a real Level 1 test open (for example `playwright-ts/level-1/m1.2-anatomy-of-a-test/solution.spec.ts`) for the final demo.
 - Review the `isValidEmail` cases in `exercise.spec.ts`.
 
 ## Session script

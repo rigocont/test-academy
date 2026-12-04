@@ -47,6 +47,24 @@ The `isValidAge` exercise uses them. It is the same technique you will apply in 
 
 Complete the 5 functions in `exercise.ts`. Run `npx playwright test m0.4`.
 
+**Selenium + Java track:** complete the 5 methods in `academy/level0/m0_4_conditionals_and_loops/Exercise.java`.
+Run `mvn test -Dtest='academy/level0/m0_4_conditionals_and_loops/**'`.
+
+## Selenium + Java track
+
+The syntax is almost the same as TypeScript; what changes is how you compare and loop:
+
+```java
+if (status >= 200 && status < 300) return "success";
+switch (browser) {                      // switch expression, Java 14+
+    case "chrome" -> "Chrome";
+    default -> "Not supported";
+}
+for (String result : results) { ... }   // for (const result of results)
+```
+
+The tests use `@ParameterizedTest` with `@CsvSource`: one test method, many rows of data.
+
 ## Review questions
 
 1. Why test 17 and 100 if they are not valid ages?

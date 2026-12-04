@@ -1,4 +1,4 @@
-# M1.7 Codegen and basic debugging (8 h)
+# M1.7 Recording and basic debugging (8 h)
 
 ## Objective
 
@@ -44,6 +44,21 @@ handing in tests without reviewing them.
 3. Create `clean.spec.ts` with the same flow, applying the table above.
 4. Put a `page.pause()` in the middle, run it with `--headed` and step through the rest with the Inspector.
 5. In the PR explain 3 changes you made and why.
+
+**Selenium + Java track:** record the same flow with **Selenium IDE** (browser extension) and
+export it to Java JUnit. Compare the locators it chose with the ones you would write. Then put a breakpoint in a
+lab and run it in debug mode from IntelliJ with `HEADED=true`.
+
+## Selenium + Java track
+
+| Task | Playwright + TypeScript | Selenium + Java |
+|---|---|---|
+| Record a flow | `npx playwright codegen` | Selenium IDE, exported to Java JUnit |
+| Step through a test | Inspector (`--debug`), UI mode | Breakpoints in IntelliJ, test run in debug mode |
+| See the browser | `--headed` | `HEADED=true` |
+| What happened after a failure | Trace viewer | The stack trace, plus screenshots and logs you add yourself |
+
+As with codegen, the recording is a starting point: rewrite its locators (it often picks fragile XPath) and add the waits.
 
 ## Review questions
 

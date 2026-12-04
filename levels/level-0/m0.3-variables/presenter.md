@@ -2,7 +2,7 @@
 
 ## Before the class
 
-- Open `levels/level-0/m0.3-variables/exercise.ts` in VS Code with the terminal ready.
+- Open `playwright-ts/level-0/m0.3-variables/exercise.ts` in VS Code (or `Exercise.java` in IntelliJ for the Java track) with the terminal ready.
 - Run `npx playwright test m0.3` once to see the 6 failures the learners will see.
 
 ## Session script

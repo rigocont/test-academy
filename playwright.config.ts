@@ -17,27 +17,27 @@ export default defineConfig({
   projects: [
     {
       name: 'level-0',
-      testDir: './levels/level-0',
+      testDir: './playwright-ts/level-0',
     },
     {
       name: 'level-1',
-      testDir: './levels/level-1',
+      testDir: './playwright-ts/level-1',
       use: { ...devices['Desktop Chrome'] },
     },
     {
       name: 'level-2',
-      testDir: './levels/level-2',
+      testDir: './playwright-ts/level-2',
       use: { ...devices['Desktop Chrome'] },
     },
     {
       // Logs in once and saves the state in playwright/.auth/ (see M3.2).
       name: 'level-3-setup',
-      testDir: './levels/level-3',
+      testDir: './playwright-ts/level-3',
       testMatch: '**/*.setup.ts',
     },
     {
       name: 'level-3',
-      testDir: './levels/level-3',
+      testDir: './playwright-ts/level-3',
       dependencies: ['level-3-setup'],
       use: { ...devices['Desktop Chrome'] },
     },

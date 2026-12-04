@@ -54,6 +54,23 @@ await expect(page.getByText('Products')).toBeVisible();
 
 `waitUntil` is a simple version of what Playwright does for you with auto-waiting.
 
+**Selenium + Java track:** in `academy/level0/m0_8_async/Exercise.java`, fix `greetUser`
+(it uses the future instead of its value) and complete the other methods. Run `mvn test -Dtest='academy/level0/m0_8_async/**'`.
+
+## Selenium + Java track
+
+Selenium code is **synchronous**: each command waits for the browser to answer, so there is no `await`.
+Asynchrony still matters for two things:
+
+- **Waiting for the page.** The command returns before the page finishes changing. In M1.5 you use
+  `WebDriverWait`, which repeats a check until it is true. `waitUntil` in the exercise is a simple version of it.
+- **Work in the background.** `CompletableFuture` is Java's Promise: `.join()` waits for the value like `await`.
+
+```java
+CompletableFuture<Person> future = fetchUser(1);
+Person person = future.join();     // const person = await fetchUser(1)
+```
+
 ## Review questions (Automation A question from the exam)
 
 1. What happens if you forget `await` before a Playwright action?

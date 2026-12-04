@@ -54,6 +54,24 @@ Useful for checking several pieces of data on one screen.
 
 Solve the 6 pending tests in `lab.spec.ts`. The last one is a test that always passes: find out why.
 
+**Selenium + Java track:** solve the 6 pending tests in `academy/level1/m1_4_assertions/AssertionsLabTest.java`.
+
+## Selenium + Java track
+
+Selenium does not retry assertions. The pattern is **wait, then assert**:
+
+```java
+wait.until(ExpectedConditions.textToBe(By.cssSelector("[data-testid=total]"), "$597 MXN"));
+assertEquals("$597 MXN", driver.findElement(By.cssSelector("[data-testid=total]")).getText());
+
+// The equivalent of expect.soft: run every check and report all the failures together
+assertAll(
+    () -> assertEquals("QA Store | Products", driver.getTitle()),
+    () -> assertEquals(6, driver.findElements(By.tagName("article")).size()));
+```
+
+`assertNotNull(driver.findElement(...))` checks nothing: `findElement` never returns `null`.
+
 ## Review questions
 
 1. Why is `toHaveText` better than comparing `textContent()`?
