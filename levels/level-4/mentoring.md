@@ -23,9 +23,10 @@ The person keeps a log with one entry per session:
 **Commitments:** - [ ] ...
 ```
 
-## Mentoring a Level 2 or 3 learner
+## Mentoring Level 1 or 2 learners
 
-During the program the person mentors a learner from the academy:
+During the program the person mentors 2 to 4 Level 1 or 2 learners from the academy
+(peer mentoring, see [Organization](../../docs/05-organization.md)):
 
 - One 30-minute session every 2 weeks.
 - Reviews the PRs of their labs and projects with comments that teach, not just correct:

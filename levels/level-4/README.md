@@ -31,8 +31,8 @@ The deliverable is sent within the next 2 weeks and reviewed in the 1:1 mentorin
 
 ## Mentoring
 
-See [mentoring.md](mentoring.md): format of the 1:1 sessions, log and how to mentor a
-Level 2 or 3 learner.
+See [mentoring.md](mentoring.md): format of the 1:1 sessions, log and how to mentor
+Level 1 or 2 learners.
 
 ## Impact project
 

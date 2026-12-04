@@ -45,6 +45,11 @@ The `level-3-setup` project logs in only once and saves the state in `playwright
 | M3.11 | Advanced Git | 10 h | [guide](m3.11-advanced-git/guide.md) | `prepare-practice.mjs` |
 | M3.12 | Visual testing (optional) | — | [guide](m3.12-visual-testing/guide.md) | In your framework |
 
+## Peer mentoring
+
+From the second half of the level you mentor 2 to 4 Level 1 or 2 learners (~1–2 h/week): you review
+their lab PRs and meet each one for 30 minutes every 2 weeks. See [Organization](../../docs/05-organization.md).
+
 ## Level deliverables
 
 | Module | Deliverable |

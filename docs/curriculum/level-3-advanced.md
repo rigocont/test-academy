@@ -24,6 +24,12 @@ In this level the live sessions are more about discussion and design review than
 | M3.11 | Advanced Git | Release and hotfix branches, rebase and interactive rebase, cherry-pick, squash, revert and rollback, the index | Branching strategies | History and rollback exercises | 10 h |
 | M3.12 | Visual testing (optional) | `toHaveScreenshot`, thresholds, handling differences between environments | When they are worth it | Add 5 visual tests | Optional |
 
+## Peer mentoring
+
+From the second half of the level, each learner mentors 2 to 4 Level 1 or 2 learners: lab PR reviews,
+a 30-minute session every 2 weeks per mentee and doubts in the cohort's chat (~1–2 h/week).
+See [Organization](../05-organization.md).
+
 ## Final project
 
 **Project on a real system from work** (with the team's permission): design or improve the
