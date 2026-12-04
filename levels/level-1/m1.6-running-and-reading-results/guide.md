@@ -43,6 +43,22 @@ In this repo, when a test fails a **screenshot** and a **trace** are kept
    which test failed, what the error says, what the screenshot and trace show, and whether it is an app bug or a test bug.
 3. Write a bug report for the price failure as if it were real.
 
+**Selenium + Java track:** do the same activity with Maven: run one module, one test
+(`-Dtest='LocatorsLabTest#byIdSearchForAProduct'`) and one level (`-Plevel1`), and read the
+report in `selenium-java/target/surefire-reports/`.
+
+## Selenium + Java track
+
+| Task | Playwright + TypeScript | Selenium + Java |
+|---|---|---|
+| Run everything | `npx playwright test` | `mvn test` |
+| One level | `--project=level-1` | `mvn test -Plevel1` |
+| One test | `-g "name"` | `mvn test -Dtest='LocatorsLabTest#byIdSearchForAProduct'` |
+| Report | HTML report with trace | Surefire reports in `target/surefire-reports/` (text and XML, read by CI) |
+| Screenshots on failure | Built in | You add them (`TakesScreenshot`); Level 2 builds it into the framework |
+
+Read a JUnit failure from the top: the assertion message, then the first line of the stack trace that is in your test.
+
 ## Review questions
 
 1. What information does the trace have that the screenshot does not?

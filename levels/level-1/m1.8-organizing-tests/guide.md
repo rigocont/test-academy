@@ -44,6 +44,18 @@ In the report it looks like this: `Checkout › form validations › empty first
 
 Reorganize `lab.spec.ts` following the instructions in the file.
 
+**Selenium + Java track:** reorganize `academy/level1/m1_8_organizing_tests/OrganizingLabTest.java`
+following the instructions in the file.
+
+## Selenium + Java track
+
+| Idea | Playwright + TypeScript | JUnit 5 |
+|---|---|---|
+| Group tests | `test.describe('Checkout', ...)` | The test class, plus `@Nested` inner classes |
+| Repeated setup | `test.beforeEach` | `@BeforeEach` (also runs before the tests of a `@Nested` class) |
+| Readable name | The test title | `@DisplayName("4-digit zip code shows an error")` |
+| Same test, several data sets | A loop over the data | `@ParameterizedTest` with `@CsvSource` |
+
 ## Review questions
 
 1. What is the difference between `beforeEach` and `beforeAll`?

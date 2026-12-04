@@ -31,7 +31,7 @@ Measure whether the automation is working and communicate it with a few numbers 
 // metrics-reporter.ts
 import type { Reporter, TestCase, TestResult } from '@playwright/test/reporter';
 import { writeFileSync } from 'node:fs';
-import { MetricsReporter } from './levels/level-3/m3.9-metrics/exercise';
+import { MetricsReporter } from './playwright-ts/level-3/m3.9-metrics/exercise';
 
 export default class implements Reporter {
   private metrics = new MetricsReporter();

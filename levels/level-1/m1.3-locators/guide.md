@@ -43,6 +43,24 @@ on the page and see the locator Playwright recommends.
 
 Solve the 6 pending tests in `lab.spec.ts`.
 
+**Selenium + Java track:** solve the 6 pending tests in `academy/level1/m1_3_locators/LocatorsLabTest.java`.
+
+## Selenium + Java track
+
+Selenium has no `getByRole`. The order of preference becomes:
+
+| # | Locator | Example in the store |
+|---|---|---|
+| 1 | `By.id` / `By.name` | `By.id("search")`, `By.name("username")` |
+| 2 | `data-testid` with CSS | `By.cssSelector("[data-testid=cart-count]")` |
+| 3 | Other CSS | `By.cssSelector("#checkout button[type=submit]")` |
+| 4 | `By.linkText` | `By.linkText("Reports")` |
+| 5 | XPath | `By.xpath("//article[h2='Thermal mug']")` |
+
+XPath is the only way to find an element **by its visible text**, so it is the right tool when the
+text is what identifies the element, such as a product by its name. `Store.product("Thermal mug")` does exactly that.
+For a `<select>`, use `new Select(element).selectByVisibleText("Electronics")`.
+
 ## Review questions (Automation A question from the exam)
 
 1. How do you find an element on a page (ID, XPath, CSS selector)? Which one do you prefer and why?

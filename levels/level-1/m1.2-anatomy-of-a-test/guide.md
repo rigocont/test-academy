@@ -47,6 +47,25 @@ test: they do not share cookies or `localStorage`. That is why each test does it
 Solve the 4 pending tests in `lab.spec.ts`. Then automate 3 of the test cases
 you wrote in Level 0 (M0.0), in a new file on your branch.
 
+**Selenium + Java track:** solve the 4 pending tests in `academy/level1/m1_2_anatomy_of_a_test/AnatomyLabTest.java`.
+
+## Selenium + Java track
+
+The same Arrange, Act, Assert structure, with JUnit:
+
+```java
+@Test
+void successfulLoginGoesToProducts() {
+    open("/");                                                        // Arrange
+    driver.findElement(By.name("username")).sendKeys("standard");     // Act
+    driver.findElement(By.name("password")).sendKeys("secret123");
+    driver.findElement(By.cssSelector("button[type=submit]")).click();
+    wait.until(ExpectedConditions.urlContains("products"));           // Assert
+}
+```
+
+`findElement` fails at once if the element is not there yet: that is why the check waits first.
+
 ## Review questions
 
 1. Why must each test be able to run on its own?

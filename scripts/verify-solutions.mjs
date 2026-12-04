@@ -37,7 +37,7 @@ function walk(dir) {
     }
   }
 }
-walk(join(target, 'levels'));
+walk(join(target, 'playwright-ts'));
 console.log(`Solutions applied: ${replaced}`);
 
 const result = spawnSync('npx', ['playwright', 'test', '--reporter=list', ...process.argv.slice(2)], {

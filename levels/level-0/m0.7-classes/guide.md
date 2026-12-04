@@ -57,6 +57,26 @@ class LoginPage {
 Complete `Cart` and `User` in `exercise.ts`. Run `npx playwright test m0.7`.
 Notice the `beforeEach` in the test file: you will use it a lot in Level 1.
 
+**Selenium + Java track:** complete `Cart.java` and `User.java` in `academy/level0/m0_7_classes/`.
+Run `mvn test -Dtest='academy/level0/m0_7_classes/**'`. The test uses `@BeforeEach`, the JUnit version of `beforeEach`.
+
+## Selenium + Java track
+
+Classes are where Java is most at home: every file is a class.
+
+```java
+public class User {
+    private final String name;      // private + getter instead of a public field
+    private boolean locked;
+
+    public User(String name) { this.name = name; }
+    public String getName() { return name; }
+    public void lock() { locked = true; }
+}
+```
+
+In Level 2 you use the same idea for Page Objects, in both tracks.
+
 ## Review questions
 
 1. What is the difference between a class and an object?

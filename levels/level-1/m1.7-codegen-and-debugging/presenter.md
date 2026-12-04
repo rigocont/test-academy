@@ -1,4 +1,4 @@
-# Presenter notes: M1.7 Codegen and debugging
+# Presenter notes: M1.7 Recording and debugging
 
 ## Before the class
 

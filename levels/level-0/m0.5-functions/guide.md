@@ -52,6 +52,21 @@ test('successful login', async ({ page }) => {  // test() receives a name and an
 
 Complete the 5 functions in `exercise.ts`. Run `npx playwright test m0.5`.
 
+**Selenium + Java track:** complete the methods in `academy/level0/m0_5_functions/Exercise.java`.
+Run `mvn test -Dtest='academy/level0/m0_5_functions/**'`.
+
+## Selenium + Java track
+
+In Java every function is a **method** inside a class, with the type of each parameter and of the result:
+
+```java
+static boolean isValidEmail(String email) { return email.contains("@"); }
+// Java has no default parameters: you write an overload instead
+static double calculateTotal(List<Integer> prices) { return calculateTotal(prices, 0); }
+// Arrow functions are lambdas
+BiFunction<String, String, String> testName = (module, c) -> module + " - " + c;
+```
+
 ## Review questions (Automation A question from the exam)
 
 1. What is a function and why is it useful in automation?

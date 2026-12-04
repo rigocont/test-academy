@@ -5,6 +5,11 @@ In this level you go from maintaining a framework to **owning the automation**: 
 environments, CI, stability, strategy and metrics. The live sessions are more about discussion and
 design review than demos.
 
+> **Tracks.** The concepts of this level are the same for both [tool tracks](../../docs/02-tracks.md).
+> The labs below are in the **Playwright + TypeScript** track, under `playwright-ts/level-3/`.
+> The Selenium + Java version (WireMock for mocking, JSON Schema validation with REST Assured,
+> parallel runs with JUnit and Selenium Grid) is in progress.
+
 The labs reuse the completed parts of the Level 2 framework (`getToken`, `uniqueCustomer`,
 `newOrder`) and the practice store, which in this level adds:
 

@@ -4,6 +4,10 @@ Each level has its own file with objectives, modules, hours, what is covered liv
 in the lab, the final project and the exit criteria. The skills come from the
 [competency matrix](../00-competency-matrix.md).
 
+The curriculum is **tool agnostic**: modules, hours and exit criteria are the same in both
+[tool tracks](../02-tracks.md) (Playwright + TypeScript and Selenium + Java). The tables name the
+Playwright tools as the example; each class guide shows the Java equivalent.
+
 | Level | File | Guided hours | Duration at 6 h/week |
 |---|---|---|---|
 | 0. Foundations | [level-0-foundations.md](level-0-foundations.md) | 80 h | ~14 weeks |
@@ -35,7 +39,7 @@ was learned in daily work, especially in Levels 2 and 3.
 
 The Level 0 and 1 labs use the **repo's practice store** (`app/`): login, products,
 cart, checkout, a deliberately slow page and a REST API. That way the labs do not depend on
-external sites and the data is under control. Playwright starts it on its own when the tests run.
+external sites and the data is under control. Both tracks start it on their own when the tests run.
 
 From Level 2 on, the store can be extended or public practice sites can be added,
 such as `the-internet.herokuapp.com` (dialogs, iframes, files) and `restful-booker.herokuapp.com` (API with auth).
